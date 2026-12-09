@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>De 10-Minuten Rust Reset — Ontspannen zonder moeite</title>
+  <meta name="description" content="Laat werkstress en overprikkeling na werktijd los in 10 minuten per dag. Praktisch Nederlandstalig PDF-werkboek (20–25 pagina's) voor werkende vrouwen." />
+
+  <!-- Google Fonts: Lora (kalme editorial serif) & Plus Jakarta Sans (heldere sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel (dutchebook - 1749197952320359) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1749197952320359');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', {
+      content_name: 'De 10-Minuten Rust Reset',
+      value: 29,
+      currency: 'EUR'
+    });
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            'cream-dark': '#F2EDE4',
+            sage: {
+              DEFAULT: '#6B8E78',
+              dark: '#52735E',
+              light: '#EBF1ED',
+            },
+            charcoal: {
+              DEFAULT: '#2D3436',
+              light: '#5A6266',
+            },
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(45, 52, 54, 0.08)',
+            card: '0 4px 20px -2px rgba(45, 52, 54, 0.05)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2D3436;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* FAQ Accordion animatie */
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .faq-item[data-open="true"] .faq-answer {
+      grid-template-rows: 1fr;
+    }
+    .faq-answer-inner {
+      overflow: hidden;
+    }
+    .faq-icon {
+      transition: transform 0.25s ease;
+    }
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="selection:bg-sage-light selection:text-charcoal">
+
+  <!-- =========================
+       HEADER / NAVIGATIE
+  ========================== -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-cream-dark">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="font-serif text-base sm:text-xl font-medium tracking-tight text-charcoal truncate" data-i18n="brand">
+        De 10-Minuten Rust Reset
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoal-light">
+        <a href="#herkenning" class="hover:text-charcoal transition-colors" data-i18n="nav_who">Voor wie</a>
+        <a href="#inhoud" class="hover:text-charcoal transition-colors" data-i18n="nav_what">Wat je krijgt</a>
+        <a href="#ervaringen" class="hover:text-charcoal transition-colors" data-i18n="nav_reviews">Ervaringen</a>
+        <a href="#faq" class="hover:text-charcoal transition-colors" data-i18n="nav_faq">Vragen</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 flex-shrink-0">
+        <!-- Taalwisselknop: Standaard Nederlands (NL), klik om te wisselen naar Engels (EN) -->
+        <button id="lang-toggle-btn"
+                type="button"
+                aria-label="Wissel taal naar Engels / Switch language to English"
+                class="inline-flex items-center gap-1.5 rounded-full border border-cream-dark bg-white hover:border-sage text-xs font-semibold px-3 py-2 text-charcoal transition-colors shadow-sm">
+          <span id="lang-pill-nl" class="text-sage-dark underline underline-offset-2">NL</span>
+          <span class="text-charcoal-light/50">/</span>
+          <span id="lang-pill-en" class="text-charcoal-light">EN</span>
+        </button>
+
+        <a href="#checkout"
+           data-i18n="nav_cta"
+           class="inline-flex items-center justify-center rounded-full bg-sage hover:bg-sage-dark text-white text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 transition-colors shadow-sm">
+          Direct starten
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================
+         1. HERO SECTION (ABOVE THE FOLD)
+    ========================== -->
+    <section class="pt-10 pb-16 sm:pt-16 sm:pb-24 px-5 sm:px-8">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Linker kolom: Copy & CTA -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full bg-sage-light px-3.5 py-1.5 text-xs font-medium text-sage-dark tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            <span data-i18n="hero_badge">Praktisch PDF-werkboek · Direct te downloaden</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium leading-[1.2] text-charcoal" data-i18n="hero_h1">
+            Laat je werkdag achter je in 10 minuten — zonder jezelf te dwingen om te ontspannen.
+          </h1>
+
+          <p class="text-base sm:text-lg text-charcoal-light leading-relaxed max-w-xl" data-i18n="hero_sub">
+            Geen dik theorieboek van 200 pagina’s, maar een nuchter en direct toepasbaar PDF-werkboek (20–25 pagina’s). Voor werkende vrouwen die ’s avonds eindelijk rust in hun hoofd willen, zonder ingewikkelde routines.
+          </p>
+
+          <!-- Primaire CTA -->
+          <div class="pt-2 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <a href="#checkout"
+                 class="inline-flex items-center justify-center gap-2 rounded-xl bg-sage hover:bg-sage-dark text-white font-semibold text-base px-7 py-4 transition-all shadow-soft hover:shadow-md text-center">
+                <span data-i18n="hero_cta">Download direct voor €29</span>
+                <span class="text-xs font-normal text-white/90" data-i18n="vat_paren">(incl. BTW)</span>
+              </a>
+              <span class="text-xs sm:text-sm text-charcoal-light" data-i18n="hero_meta">
+                Direct in je inbox · Leesbaar op telefoon, tablet &amp; A4-print
+              </span>
+            </div>
+
+            <!-- Betaalmethoden Icoontjes (PayPal, iDEAL, Visa/Mastercard) -->
+            <div class="flex flex-wrap items-center gap-3 pt-1 text-xs text-charcoal-light">
+              <span data-i18n="hero_pay_label">Veilig afrekenen via:</span>
+              <div class="flex items-center gap-2">
+                <!-- PayPal badge -->
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-white border border-cream-dark font-semibold text-[#003087] text-[11px] tracking-tight">
+                  Pay<span class="text-[#0079C1]">Pal</span>
+                </span>
+                <!-- iDEAL badge -->
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-cream-dark font-bold text-[#CC0066] text-[11px]">
+                  iDEAL
+                </span>
+                <!-- Visa badge -->
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-white border border-cream-dark font-bold text-[#1A1F71] text-[11px] italic">
+                  VISA
+                </span>
+                <!-- Mastercard badge -->
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-cream-dark text-[11px] font-medium text-charcoal">
+                  <span class="inline-flex -space-x-1.5">
+                    <span class="w-3 h-3 rounded-full bg-[#EB001B] inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#F79E1B]/90 inline-block"></span>
+                  </span>
+                  Mastercard
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rechter kolom: Visual Mockup (Tablet + Geprinte A4-pagina's) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm">
+            <!-- Zachte achtergrondcirkel -->
+            <div class="absolute -inset-4 bg-sage-light/70 rounded-full blur-2xl -z-10"></div>
+
+            <!-- Geprint A4-werkblad achter tablet -->
+            <div class="hidden sm:block absolute -right-4 -bottom-4 w-56 h-72 bg-white rounded-xl border border-cream-dark shadow-card p-5 rotate-3">
+              <div class="flex items-center justify-between border-b border-cream-dark pb-2 mb-3">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-sage-dark" data-i18n="mockup_a4_title">14-Dagen Tracker</span>
+                <span class="text-[10px] text-charcoal-light" data-i18n="mockup_a4_tag">A4 Print</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-3.5 h-3.5 rounded border border-sage flex items-center justify-center text-[9px] text-sage">✓</span>
+                  <div class="h-2 w-28 bg-cream-dark rounded"></div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3.5 h-3.5 rounded border border-sage flex items-center justify-center text-[9px] text-sage">✓</span>
+                  <div class="h-2 w-24 bg-cream-dark rounded"></div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3.5 h-3.5 rounded border border-cream-dark"></span>
+                  <div class="h-2 w-32 bg-cream-dark rounded"></div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3.5 h-3.5 rounded border border-cream-dark"></span>
+                  <div class="h-2 w-20 bg-cream-dark rounded"></div>
+                </div>
+              </div>
+              <div class="mt-6 pt-3 border-t border-cream-dark">
+                <p class="font-serif italic text-[11px] text-charcoal-light" data-i18n="mockup_a4_quote">“Wat mag vandaag blijven liggen tot morgen?”</p>
+              </div>
+            </div>
+
+            <!-- Tablet Mockup (Voorgrond) -->
+            <div class="relative bg-[#2D3436] rounded-[1.75rem] p-3 shadow-soft max-w-[290px] mx-auto lg:mx-0">
+              <!-- Camera stipje -->
+              <div class="w-1.5 h-1.5 rounded-full bg-white/20 mx-auto mb-2"></div>
+
+              <!-- Scherm -->
+              <div class="bg-cream rounded-[1.25rem] p-6 min-h-[340px] flex flex-col justify-between border border-white/10">
+                <div>
+                  <span class="inline-block text-[10px] uppercase tracking-widest text-sage-dark font-semibold mb-3" data-i18n="mockup_tab_eyebrow">
+                    Werkboek · 24 pagina’s
+                  </span>
+                  <h2 class="font-serif text-xl font-medium text-charcoal leading-snug mb-2" data-i18n="brand">
+                    De 10-Minuten Rust Reset
+                  </h2>
+                  <p class="text-xs text-charcoal-light leading-relaxed" data-i18n="mockup_tab_sub">
+                    Ontspannen zonder moeite na een drukke werkdag.
+                  </p>
+                </div>
+
+                <!-- Minimalistische illustratie op cover -->
+                <div class="my-5 py-4 border-y border-cream-dark flex items-center justify-between">
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-medium text-charcoal" data-i18n="mockup_tab_b1">✓ 3-Stappen Rustmethode</div>
+                    <div class="text-[11px] font-medium text-charcoal" data-i18n="mockup_tab_b2">✓ Avond Brain-Dump</div>
+                    <div class="text-[11px] font-medium text-charcoal" data-i18n="mockup_tab_b3">✓ Werk-Privé Scripts</div>
+                  </div>
+                  <div class="w-12 h-12 rounded-full bg-sage-light flex items-center justify-center text-sage-dark">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] text-charcoal-light">
+                  <span data-i18n="mockup_tab_footer">Directe PDF-download</span>
+                  <span class="font-medium text-sage-dark">NL &amp; BE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
+         2. PROBLEEMSECTIE ("HERKEN JE DIT?")
+    ========================== -->
+    <section id="herkenning" class="py-16 sm:py-20 bg-white border-y border-cream-dark px-5 sm:px-8">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10 sm:mb-12">
+          <span class="text-xs font-semibold uppercase tracking-widest text-sage-dark" data-i18n="prob_eyebrow">Even eerlijk</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-2" data-i18n="prob_h2">
+            Herken je dit aan het einde van je werkdag?
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-cream border border-cream-dark">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full bg-sage-light text-sage-dark flex items-center justify-center text-sm font-semibold">1</span>
+            <p class="text-charcoal leading-relaxed" data-i18n-html="prob_1">
+              <strong>Je laptop klapt dicht om 17:00 uur, maar je hoofd draait nog uren door.</strong> Onderweg naar huis, tijdens het koken of op de bank blijven to-do’s, e-mails en gesprekken met collega’s maar rondzingen.
+            </p>
+          </div>
+
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-cream border border-cream-dark">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full bg-sage-light text-sage-dark flex items-center justify-center text-sm font-semibold">2</span>
+            <p class="text-charcoal leading-relaxed" data-i18n-html="prob_2">
+              <strong>Je bent simpelweg te moe voor een dik zelfhulpboek.</strong> Een boek van 200 pagina’s vol theorie belandt na twee hoofdstukken op je nachtkastje — en geeft je stiekem alleen maar het gevoel dat je nog iets “moet”.
+            </p>
+          </div>
+
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-cream border border-cream-dark">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full bg-sage-light text-sage-dark flex items-center justify-center text-sm font-semibold">3</span>
+            <p class="text-charcoal leading-relaxed" data-i18n-html="prob_3">
+              <strong>Hoe harder je probeert om “je hoofd leeg te maken”, hoe onrustiger je wordt.</strong> Geforceerd op een kussentje zitten terwijl je denkt aan wat je morgen allemaal moet doen, werkt juist averechts.
+            </p>
+          </div>
+
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-cream border border-cream-dark">
+            <span class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full bg-sage-light text-sage-dark flex items-center justify-center text-sm font-semibold">4</span>
+            <p class="text-charcoal leading-relaxed" data-i18n-html="prob_4">
+              <strong>Je hebt geen behoefte aan zweverige beloftes of een ochtendroutine van een uur.</strong> Je zoekt iets nuchters en haalbaars dat gewoon past tussen werk, gezin of sport door.
+            </p>
+          </div>
+        </div>
+
+        <p class="text-center text-charcoal-light mt-8 text-sm sm:text-base max-w-xl mx-auto" data-i18n="prob_closing">
+          Ontspanning hoeft geen extra project te zijn op je to-do-lijst. Het begint bij kleine, haalbare schakelmomenten.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================
+         3. OPLOSSING & INHOUD ("WAT KRIJG JE PRECIES?")
+    ========================== -->
+    <section id="inhoud" class="py-16 sm:py-24 px-5 sm:px-8">
+      <div class="max-w-5xl mx-auto">
+
+        <!-- Introductie 3-Stappen Rustmethode -->
+        <div class="max-w-2xl mx-auto text-center mb-14">
+          <span class="text-xs font-semibold uppercase tracking-widest text-sage-dark" data-i18n="sol_eyebrow">De 3-Stappen Rustmethode</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-2 mb-4" data-i18n="sol_h2">
+            Wat krijg je precies in het werkboek?
+          </h2>
+          <p class="text-charcoal-light leading-relaxed" data-i18n-html="sol_intro">
+            <em>De 10-Minuten Rust Reset</em> is gebaseerd op <strong>low-effort ontspanning</strong>: niet vechten tegen je gedachten, maar in drie nuchtere stappen (opmerken, kort fysiek ontladen, en mentaal parkeren) de overgang maken van werk naar vrije tijd.
+          </p>
+        </div>
+
+        <!-- 4 Onderdelen Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Kaart 1 -->
+          <div class="bg-white rounded-2xl p-7 border border-cream-dark shadow-card">
+            <div class="w-10 h-10 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-charcoal mb-2" data-i18n="card1_title">
+              Ochtend-, Pauze- &amp; Avondroutines (3–10 min)
+            </h3>
+            <p class="text-charcoal-light text-sm sm:text-base leading-relaxed" data-i18n="card1_desc">
+              Korte, praktische oefeningen voor drukke dagen. Van een reset van 3 minuten tussen twee vergaderingen door tot een rustige afsluiting van je werkdag op de bank.
+            </p>
+          </div>
+
+          <!-- Kaart 2 -->
+          <div class="bg-white rounded-2xl p-7 border border-cream-dark shadow-card">
+            <div class="w-10 h-10 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-charcoal mb-2" data-i18n="card2_title">
+              Het Avond Brain-Dump Sheet
+            </h3>
+            <p class="text-charcoal-light text-sm sm:text-base leading-relaxed" data-i18n="card2_desc">
+              Een overzichtelijk invulblad waarmee je binnen vijf minuten alle open eindjes, zorgen en to-do’s uit je hoofd op papier zet, zodat je ze met een gerust hart kunt parkeren tot morgen.
+            </p>
+          </div>
+
+          <!-- Kaart 3 -->
+          <div class="bg-white rounded-2xl p-7 border border-cream-dark shadow-card">
+            <div class="w-10 h-10 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-charcoal mb-2" data-i18n="card3_title">
+              Nederlandstalige Werk-Privé Grensscripts
+            </h3>
+            <p class="text-charcoal-light text-sm sm:text-base leading-relaxed" data-i18n="card3_desc">
+              Kant-en-klare, vriendelijke maar duidelijke voorbeeldzinnen voor e-mail, Teams/Slack of een gesprek. Zodat je zonder schuldgevoel “nee” zegt of aangeeft dat je na 17:30 niet meer bereikbaar bent.
+            </p>
+          </div>
+
+          <!-- Kaart 4 -->
+          <div class="bg-white rounded-2xl p-7 border border-cream-dark shadow-card">
+            <div class="w-10 h-10 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-charcoal mb-2" data-i18n="card4_title">
+              Printklare 14-Dagen Rust-Tracker
+            </h3>
+            <p class="text-charcoal-light text-sm sm:text-base leading-relaxed" data-i18n="card4_desc">
+              Een rustig vormgegeven A4-overzicht voor twee weken. Geen strenge doelen of streepjes zetten om te presteren, maar simpelweg bijhouden welke korte reset voor jou het prettigst werkt.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         4. ERVARINGEN / TESTIMONIALS
+    ========================== -->
+    <!--
+      BELANGRIJK (EU Omnibus-richtlijn / Wetgeving consumentenreviews):
+      Vervang onderstaande voorbeeldervaringen vóór livegang door echte, geverifieerde
+      beoordelingen van daadwerkelijke kopers of bètatesters. Het tonen van niet-geverifieerde
+      of fictieve reviews als echte klantervaringen is in de EU niet toegestaan.
+    -->
+    <section id="ervaringen" class="py-16 sm:py-20 bg-white border-y border-cream-dark px-5 sm:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-sage-dark" data-i18n="rev_eyebrow">Ervaringen</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-2" data-i18n="rev_h2">
+            Hoe anderen de Rust Reset gebruiken
+          </h2>
+          <p class="text-xs sm:text-sm text-charcoal-light mt-3 leading-relaxed" data-i18n-html="rev_privacy_note">
+            E-mailadressen worden afgeschermd voor je privacy. Heb je het werkboek gekocht? Dan krijgt je review automatisch het label <strong>Geverifieerde koper</strong>. Gebruik hetzelfde e-mailadres om je review later aan te passen.
+          </p>
+        </div>
+
+        <!-- Review Form (Unieke koper per e-mail, kan toevoegen & bewerken) -->
+        <div class="max-w-2xl mx-auto mb-12 bg-cream rounded-2xl p-6 sm:p-8 border border-cream-dark">
+          <h3 class="font-serif text-lg font-medium text-charcoal mb-4" data-i18n="rev_form_title">Deel of wijzig jouw ervaring</h3>
+
+          <div class="space-y-4">
+            <div>
+              <label for="review-email" class="block text-xs font-medium text-charcoal mb-1.5" data-i18n="rev_email_label">Jouw e-mailadres (blijft privé) *</label>
+              <input id="review-email"
+                     type="email"
+                     placeholder="naam@voorbeeld.nl"
+                     class="w-full rounded-xl border border-cream-dark bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal-light/60 focus:border-sage focus:outline-none" />
+            </div>
+
+            <div>
+              <span class="block text-xs font-medium text-charcoal mb-1.5" data-i18n="rev_rating_label">Beoordeling *</span>
+              <div id="review-stars" class="flex items-center gap-1.5" role="radiogroup" aria-label="Rating">
+                <button type="button" data-star="1" class="review-star text-2xl text-cream-dark hover:scale-110 transition-transform" aria-label="1 ster">★</button>
+                <button type="button" data-star="2" class="review-star text-2xl text-cream-dark hover:scale-110 transition-transform" aria-label="2 sterren">★</button>
+                <button type="button" data-star="3" class="review-star text-2xl text-cream-dark hover:scale-110 transition-transform" aria-label="3 sterren">★</button>
+                <button type="button" data-star="4" class="review-star text-2xl text-cream-dark hover:scale-110 transition-transform" aria-label="4 sterren">★</button>
+                <button type="button" data-star="5" class="review-star text-2xl text-cream-dark hover:scale-110 transition-transform" aria-label="5 sterren">★</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="review-comment" class="block text-xs font-medium text-charcoal mb-1.5" data-i18n="rev_comment_label">Jouw eerlijke ervaring *</label>
+              <textarea id="review-comment"
+                        rows="3"
+                        data-i18n-placeholder="rev_comment_ph"
+                        placeholder="Schrijf hier kort wat het werkboek voor jou doet..."
+                        class="w-full rounded-xl border border-cream-dark bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal-light/60 focus:border-sage focus:outline-none"></textarea>
+            </div>
+
+            <!-- Bevestiging bij bestaande review (Edit Flow) -->
+            <div id="review-update-confirm" class="hidden rounded-xl bg-sage-light border border-sage/40 p-4 text-center space-y-3">
+              <p class="text-xs sm:text-sm text-charcoal font-medium" data-i18n="rev_update_prompt">
+                Er staat al een review op dit e-mailadres. Wil je jouw review bijwerken?
+              </p>
+              <div class="flex items-center justify-center gap-3">
+                <button type="button" id="review-confirm-yes" class="rounded-lg bg-sage hover:bg-sage-dark text-white text-xs font-semibold px-4 py-2 transition-colors" data-i18n="rev_update_yes">
+                  Ja, bijwerken
+                </button>
+                <button type="button" id="review-confirm-no" class="rounded-lg border border-cream-dark bg-white text-charcoal text-xs font-medium px-4 py-2 hover:bg-cream transition-colors" data-i18n="rev_update_cancel">
+                  Annuleren
+                </button>
+              </div>
+            </div>
+
+            <p id="review-feedback" class="hidden text-xs rounded-lg px-3.5 py-2.5"></p>
+
+            <button type="button"
+                    id="review-submit-btn"
+                    class="w-full sm:w-auto rounded-xl bg-sage hover:bg-sage-dark disabled:opacity-60 text-white text-sm font-semibold px-6 py-3 transition-colors"
+                    data-i18n="rev_submit_btn">
+              Review plaatsen
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamische Database Reviews (reviews_dutchaether) -->
+        <div id="db-reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 hidden"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Review 1: Onderwijs -->
+          <article class="bg-cream rounded-2xl p-6 border border-cream-dark flex flex-col justify-between">
+            <p class="text-charcoal text-sm sm:text-base leading-relaxed mb-6" data-i18n="rev1_quote">
+              “Na een dag voor de klas stond mijn hoofd altijd nog aan. De Avond Brain-Dump kost me echt maar vijf minuten aan de keukentafel, maar daarna merk ik dat ik veel rustiger de avond in ga.”
+            </p>
+            <div class="border-t border-cream-dark pt-4">
+              <p class="font-semibold text-sm text-charcoal">Sanne V. (31)</p>
+              <p class="text-xs text-charcoal-light" data-i18n="rev1_role">Docent basisonderwijs · Utrecht</p>
+            </div>
+          </article>
+
+          <!-- Review 2: Zorg -->
+          <article class="bg-cream rounded-2xl p-6 border border-cream-dark flex flex-col justify-between">
+            <p class="text-charcoal text-sm sm:text-base leading-relaxed mb-6" data-i18n="rev2_quote">
+              “Ik had echt geen puf voor een dik boek. Dit werkboek is lekker compact en nuchter. Vooral de pauze-oefening van 3 minuten en de grensscripts voor collega’s heb ik meteen gebruikt.”
+            </p>
+            <div class="border-t border-cream-dark pt-4">
+              <p class="font-semibold text-sm text-charcoal">Lotte D. (28)</p>
+              <p class="text-xs text-charcoal-light" data-i18n="rev2_role">Verpleegkundige · Gent</p>
+            </div>
+          </article>
+
+          <!-- Review 3: Creatief / Kantoor -->
+          <article class="bg-cream rounded-2xl p-6 border border-cream-dark flex flex-col justify-between">
+            <p class="text-charcoal text-sm sm:text-base leading-relaxed mb-6" data-i18n="rev3_quote">
+              “Eindelijk iets zonder zweverig gedoe. Het voelt niet als een extra taak die ik moet afvinken, maar als een fijne manier om mijn werkdag echt af te sluiten voordat ik op de bank plof.”
+            </p>
+            <div class="border-t border-cream-dark pt-4">
+              <p class="font-semibold text-sm text-charcoal">Maren K. (34)</p>
+              <p class="text-xs text-charcoal-light" data-i18n="rev3_role">Grafisch ontwerper · Haarlem</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         5. PRIJS & CHECKOUT BOX ("DIRECT STARTEN")
+    ========================== -->
+    <section id="checkout" class="py-16 sm:py-24 px-5 sm:px-8">
+      <div class="max-w-2xl mx-auto">
+        <div class="bg-white rounded-3xl border border-cream-dark shadow-soft p-6 sm:p-10">
+
+          <div class="text-center mb-8">
+            <span class="text-xs font-semibold uppercase tracking-widest text-sage-dark" data-i18n="chk_eyebrow">Direct starten</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-2" data-i18n="brand">
+              De 10-Minuten Rust Reset
+            </h2>
+            <p class="text-sm text-charcoal-light mt-2" data-i18n="chk_sub">
+              Directe digitale levering per e-mail · Geen verzendkosten
+            </p>
+          </div>
+
+          <!-- Overzicht hoofdproduct -->
+          <div class="bg-cream rounded-2xl p-5 border border-cream-dark mb-5">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-semibold text-charcoal" data-i18n="chk_prod_title">Compleet PDF-Werkboek (20–25 pagina’s)</h3>
+                <ul class="mt-2 space-y-1.5 text-sm text-charcoal-light">
+                  <li data-i18n="chk_b1">✓ De 3-Stappen Rustmethode (ochtend, pauze &amp; avond)</li>
+                  <li data-i18n="chk_b2">✓ Avond Brain-Dump Sheet (digitaal &amp; printklaar A4)</li>
+                  <li data-i18n="chk_b3">✓ Nederlandstalige Werk-Privé Grensscripts</li>
+                  <li data-i18n="chk_b4">✓ 14-Dagen Rust-Tracker</li>
+                </ul>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <span class="text-xl font-bold text-charcoal">€29</span>
+                <span class="block text-[11px] text-charcoal-light" data-i18n="vat_plain">incl. BTW</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ORDER BUMP (+€9 Audio) -->
+          <label for="order-bump-audio"
+                 class="block cursor-pointer rounded-2xl border-2 border-dashed border-sage/60 bg-sage-light/40 hover:bg-sage-light/70 transition-colors p-5 mb-6">
+            <div class="flex items-start gap-3.5">
+              <input id="order-bump-audio"
+                     type="checkbox"
+                     class="mt-1 h-5 w-5 rounded border-sage text-sage focus:ring-sage cursor-pointer accent-[#6B8E78]" />
+              <div class="flex-1">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="font-semibold text-sm sm:text-base text-charcoal" data-i18n="bump_title">
+                    Ja, voeg de 3 Nederlandstalige Audio-Ontspanningsgidsen toe
+                  </span>
+                  <span class="inline-flex items-center rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-sage-dark border border-sage/30" data-i18n="bump_price">
+                    +€9 incl. BTW
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-charcoal-light mt-1.5 leading-relaxed" data-i18n="bump_desc">
+                  Drie rustige luistergidsen (5–10 minuten per stuk) voor na het werk, tijdens een korte pauze of voor het slapengaan. Fijn voor momenten waarop je even helemaal geen scherm wilt zien.
+                </p>
+              </div>
+            </div>
+          </label>
+
+          <!-- Totaalbedrag -->
+          <div class="flex items-center justify-between py-4 border-t border-b border-cream-dark mb-6">
+            <span class="font-medium text-charcoal" data-i18n="chk_total_label">Totaalbedrag (incl. BTW)</span>
+            <span id="checkout-total" class="text-2xl font-bold text-charcoal">€29,00</span>
+          </div>
+
+          <!-- Klantgegevens voor digitale levering (E-mail verplicht, Naam & WhatsApp optioneel) -->
+          <div class="space-y-4 mb-6">
+            <div>
+              <label for="checkout-email" class="block text-sm font-medium text-charcoal mb-1.5" data-i18n="chk_email_label">
+                E-mailadres (verplicht voor directe PDF-levering) *
+              </label>
+              <input id="checkout-email"
+                     type="email"
+                     required
+                     autocomplete="email"
+                     placeholder="jouw@email.nl"
+                     class="w-full rounded-xl border border-cream-dark bg-cream px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-light/60 focus:border-sage focus:bg-white focus:outline-none transition-colors" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="checkout-name" class="block text-sm font-medium text-charcoal mb-1.5" data-i18n="chk_name_label">
+                  Voornaam (optioneel)
+                </label>
+                <input id="checkout-name"
+                       type="text"
+                       autocomplete="given-name"
+                       placeholder="Bijv. Sanne"
+                       data-i18n-placeholder="chk_name_ph"
+                       class="w-full rounded-xl border border-cream-dark bg-cream px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-light/60 focus:border-sage focus:bg-white focus:outline-none transition-colors" />
+              </div>
+
+              <div>
+                <label for="checkout-wa" class="block text-sm font-medium text-charcoal mb-1.5" data-i18n="chk_wa_label">
+                  WhatsApp-nummer (optioneel)
+                </label>
+                <input id="checkout-wa"
+                       type="tel"
+                       autocomplete="tel"
+                       placeholder="+31 6 12345678"
+                       class="w-full rounded-xl border border-cream-dark bg-cream px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-light/60 focus:border-sage focus:bg-white focus:outline-none transition-colors" />
+              </div>
+            </div>
+
+            <p id="checkout-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5" data-i18n="chk_email_err">
+              Vul een geldig e-mailadres in zodat we het werkboek direct kunnen toesturen.
+            </p>
+          </div>
+
+          <!-- PayPal Checkout (via Supabase Edge Function: tripay-create-payment -> global_product) -->
+          <div class="space-y-4">
+            <button id="paypal-checkout-btn"
+                    type="button"
+                    onclick="handlePayPal()"
+                    class="w-full rounded-xl bg-[#003087] hover:bg-[#002570] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-4 px-6 transition-all shadow-soft flex items-center justify-center gap-2.5 text-base">
+              <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
+              </svg>
+              <span id="paypal-btn-text" data-i18n="chk_btn">Afrekenen via PayPal / iDEAL / Kaart</span>
+            </button>
+
+            <p id="paypal-status-notice" class="hidden text-xs text-center text-sage-dark bg-sage-light rounded-lg p-3"></p>
+
+            <!-- Vertrouwenstekst -->
+            <p class="text-xs text-center text-charcoal-light leading-relaxed pt-1" data-i18n="chk_trust">
+              Veilig betalen via PayPal (ook met iDEAL of kaart) – Directe digitale levering + 100% aankoopbescherming.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         6. VEELGESTELDE VRAGEN (FAQ ACCORDION)
+    ========================== -->
+    <section id="faq" class="py-16 sm:py-20 bg-white border-t border-cream-dark px-5 sm:px-8">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-xs font-semibold uppercase tracking-widest text-sage-dark" data-i18n="faq_eyebrow">Duidelijkheid vooraf</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-2" data-i18n="faq_h2">
+            Veelgestelde vragen
+          </h2>
+        </div>
+
+        <div class="space-y-3" id="faq-list">
+
+          <!-- FAQ 1 -->
+          <div class="faq-item bg-cream rounded-2xl border border-cream-dark" data-open="false">
+            <button type="button"
+                    class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-medium text-charcoal"
+                    aria-expanded="false">
+              <span data-i18n="faq1_q">1. Hoe ontvang ik de PDF na mijn betaling?</span>
+              <span class="faq-icon text-xl text-sage-dark flex-shrink-0 leading-none">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner px-6 pb-5 text-sm sm:text-base text-charcoal-light leading-relaxed" data-i18n="faq1_a">
+                Direct na het afronden van je betaling ontvang je een e-mail met een persoonlijke downloadlink. Je kunt het PDF-werkboek (en eventueel de 3 audiobestanden) meteen openen op je telefoon, tablet of laptop, of uitprinten op A4-formaat.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item bg-cream rounded-2xl border border-cream-dark" data-open="false">
+            <button type="button"
+                    class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-medium text-charcoal"
+                    aria-expanded="false">
+              <span data-i18n="faq2_q">2. Is dit een lang e-book dat veel tijd kost om te lezen?</span>
+              <span class="faq-icon text-xl text-sage-dark flex-shrink-0 leading-none">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner px-6 pb-5 text-sm sm:text-base text-charcoal-light leading-relaxed" data-i18n="faq2_a">
+                Nee, bewust niet. Het werkboek telt 20 tot 25 overzichtelijke pagina’s. Er staat geen onnodige theorie in; je bladert er binnen een kwartier doorheen en kunt de korte oefeningen en invulbladen meteen dezelfde avond gebruiken.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item bg-cream rounded-2xl border border-cream-dark" data-open="false">
+            <button type="button"
+                    class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-medium text-charcoal"
+                    aria-expanded="false">
+              <span data-i18n="faq3_q">3. Hoeveel tijd heb ik er per dag voor nodig?</span>
+              <span class="faq-icon text-xl text-sage-dark flex-shrink-0 leading-none">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner px-6 pb-5 text-sm sm:text-base text-charcoal-light leading-relaxed" data-i18n="faq3_a">
+                Reken op 3 tot 10 minuten per dag. Je kiest zelf wat op dat moment past: een snelle adem- of schouderreset van 3 minuten tussen twee afspraken door, of een Brain-Dump van 5–10 minuten na werktijd.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item bg-cream rounded-2xl border border-cream-dark" data-open="false">
+            <button type="button"
+                    class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-medium text-charcoal"
+                    aria-expanded="false">
+              <span data-i18n="faq4_q">4. Kan ik betalen zonder PayPal-account of met iDEAL?</span>
+              <span class="faq-icon text-xl text-sage-dark flex-shrink-0 leading-none">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner px-6 pb-5 text-sm sm:text-base text-charcoal-light leading-relaxed" data-i18n-html="faq4_a">
+                Ja. Via PayPal Checkout kun je naast een PayPal-account ook direct afrekenen met <strong>iDEAL</strong> (Nederland) of als gast met een <strong>Visa- of Mastercard-betaalkaart</strong> (ook geschikt voor België/Vlaanderen), zonder dat je een PayPal-account hoeft aan te maken.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item bg-cream rounded-2xl border border-cream-dark" data-open="false">
+            <button type="button"
+                    class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-medium text-charcoal"
+                    aria-expanded="false">
+              <span data-i18n="faq5_q">5. Is dit een vervanging voor therapie of een medische behandeling bij burn-out?</span>
+              <span class="faq-icon text-xl text-sage-dark flex-shrink-0 leading-none">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner px-6 pb-5 text-sm sm:text-base text-charcoal-light leading-relaxed" data-i18n-html="faq5_a">
+                Nee. <em>De 10-Minuten Rust Reset</em> is een praktisch hulpmiddel voor dagelijkse ontspanning en het loslaten van alledaagse werkdrukte. Het is nadrukkelijk geen medische of psychologische behandeling. Heb je aanhoudende gezondheidsklachten of vermoed je een burn-out? Neem dan altijd contact op met je huisarts of bedrijfsarts.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item bg-cream rounded-2xl border border-cream-dark" data-open="false">
+            <button type="button"
+                    class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-medium text-charcoal"
+                    aria-expanded="false">
+              <span data-i18n="faq6_q">6. Wat is het retourbeleid voor digitale producten?</span>
+              <span class="faq-icon text-xl text-sage-dark flex-shrink-0 leading-none">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner px-6 pb-5 text-sm sm:text-base text-charcoal-light leading-relaxed" data-i18n="faq6_a">
+                Omdat het om een digitaal product gaat dat direct na betaling wordt geleverd en gedownload, vervalt het wettelijke herroepingsrecht van 14 dagen zodra de download start (conform de EU-consumentenregels voor digitale inhoud, waarmee je bij aankoop instemt). Heb je een technisch probleem met openen of downloaden? Mail ons gerust, dan helpen we je direct verder.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================
+       7. FOOTER
+  ========================== -->
+  <footer class="bg-cream border-t border-cream-dark py-12 px-5 sm:px-8">
+    <div class="max-w-5xl mx-auto space-y-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-serif text-base font-medium text-charcoal" data-i18n="brand">
+          De 10-Minuten Rust Reset
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-charcoal-light">
+          <a href="#privacybeleid" class="hover:text-charcoal transition-colors" data-i18n="foot_privacy">Privacybeleid (AVG)</a>
+          <a href="#algemene-voorwaarden" class="hover:text-charcoal transition-colors" data-i18n="foot_terms">Algemene Voorwaarden</a>
+          <a href="mailto:contact@jouwdomein.nl" class="hover:text-charcoal transition-colors" data-i18n="foot_contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="border-t border-cream-dark pt-6 text-xs text-charcoal-light leading-relaxed flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <p class="max-w-2xl" data-i18n-html="foot_disclaimer">
+          <strong>Disclaimer:</strong> Dit digitale werkboek en de bijbehorende audiobestanden zijn bedoeld als praktisch hulpmiddel voor dagelijkse ontspanning en niet als medisch, psychologisch of therapeutisch advies. Raadpleeg bij lichamelijke of psychische klachten altijd een huisarts of erkende zorgverlener.
+        </p>
+        <p class="flex-shrink-0">
+          &copy; <span id="current-year"></span> <span data-i18n="foot_rights">Alle rechten voorbehouden.</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================
+       INTERACTIEVE SCRIPTS (TAALWISSEL, FAQ, ORDER BUMP & PAYPAL)
+  ========================== -->
+  <script>
+    // Huidig jaartal in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // -------------------------
+    // 1. TAALWISSEL (NL default <-> EN)
+    // -------------------------
+    let currentLang = 'nl';
+
+    const translations = {
+      nl: {
+        page_title: 'De 10-Minuten Rust Reset — Ontspannen zonder moeite',
+        brand: 'De 10-Minuten Rust Reset',
+        nav_who: 'Voor wie',
+        nav_what: 'Wat je krijgt',
+        nav_reviews: 'Ervaringen',
+        nav_faq: 'Vragen',
+        nav_cta: 'Direct starten',
+
+        hero_badge: 'Praktisch PDF-werkboek · Direct te downloaden',
+        hero_h1: 'Laat je werkdag achter je in 10 minuten — zonder jezelf te dwingen om te ontspannen.',
+        hero_sub: 'Geen dik theorieboek van 200 pagina’s, maar een nuchter en direct toepasbaar PDF-werkboek (20–25 pagina’s). Voor werkende vrouwen die ’s avonds eindelijk rust in hun hoofd willen, zonder ingewikkelde routines.',
+        hero_cta: 'Download direct voor €29',
+        vat_paren: '(incl. BTW)',
+        vat_plain: 'incl. BTW',
+        hero_meta: 'Direct in je inbox · Leesbaar op telefoon, tablet & A4-print',
+        hero_pay_label: 'Veilig afrekenen via:',
+
+        mockup_a4_title: '14-Dagen Tracker',
+        mockup_a4_tag: 'A4 Print',
+        mockup_a4_quote: '“Wat mag vandaag blijven liggen tot morgen?”',
+        mockup_tab_eyebrow: 'Werkboek · 24 pagina’s',
+        mockup_tab_sub: 'Ontspannen zonder moeite na een drukke werkdag.',
+        mockup_tab_b1: '✓ 3-Stappen Rustmethode',
+        mockup_tab_b2: '✓ Avond Brain-Dump',
+        mockup_tab_b3: '✓ Werk-Privé Scripts',
+        mockup_tab_footer: 'Directe PDF-download',
+
+        prob_eyebrow: 'Even eerlijk',
+        prob_h2: 'Herken je dit aan het einde van je werkdag?',
+        prob_1: '<strong>Je laptop klapt dicht om 17:00 uur, maar je hoofd draait nog uren door.</strong> Onderweg naar huis, tijdens het koken of op de bank blijven to-do’s, e-mails en gesprekken met collega’s maar rondzingen.',
+        prob_2: '<strong>Je bent simpelweg te moe voor een dik zelfhulpboek.</strong> Een boek van 200 pagina’s vol theorie belandt na twee hoofdstukken op je nachtkastje — en geeft je stiekem alleen maar het gevoel dat je nog iets “moet”.',
+        prob_3: '<strong>Hoe harder je probeert om “je hoofd leeg te maken”, hoe onrustiger je wordt.</strong> Geforceerd op een kussentje zitten terwijl je denkt aan wat je morgen allemaal moet doen, werkt juist averechts.',
+        prob_4: '<strong>Je hebt geen behoefte aan zweverige beloftes of een ochtendroutine van een uur.</strong> Je zoekt iets nuchters en haalbaars dat gewoon past tussen werk, gezin of sport door.',
+        prob_closing: 'Ontspanning hoeft geen extra project te zijn op je to-do-lijst. Het begint bij kleine, haalbare schakelmomenten.',
+
+        sol_eyebrow: 'De 3-Stappen Rustmethode',
+        sol_h2: 'Wat krijg je precies in het werkboek?',
+        sol_intro: '<em>De 10-Minuten Rust Reset</em> is gebaseerd op <strong>low-effort ontspanning</strong>: niet vechten tegen je gedachten, maar in drie nuchtere stappen (opmerken, kort fysiek ontladen, en mentaal parkeren) de overgang maken van werk naar vrije tijd.',
+        card1_title: 'Ochtend-, Pauze- & Avondroutines (3–10 min)',
+        card1_desc: 'Korte, praktische oefeningen voor drukke dagen. Van een reset van 3 minuten tussen twee vergaderingen door tot een rustige afsluiting van je werkdag op de bank.',
+        card2_title: 'Het Avond Brain-Dump Sheet',
+        card2_desc: 'Een overzichtelijk invulblad waarmee je binnen vijf minuten alle open eindjes, zorgen en to-do’s uit je hoofd op papier zet, zodat je ze met een gerust hart kunt parkeren tot morgen.',
+        card3_title: 'Nederlandstalige Werk-Privé Grensscripts',
+        card3_desc: 'Kant-en-klare, vriendelijke maar duidelijke voorbeeldzinnen voor e-mail, Teams/Slack of een gesprek. Zodat je zonder schuldgevoel “nee” zegt of aangeeft dat je na 17:30 niet meer bereikbaar bent.',
+        card4_title: 'Printklare 14-Dagen Rust-Tracker',
+        card4_desc: 'Een rustig vormgegeven A4-overzicht voor twee weken. Geen strenge doelen of streepjes zetten om te presteren, maar simpelweg bijhouden welke korte reset voor jou het prettigst werkt.',
+
+        rev_eyebrow: 'Ervaringen',
+        rev_h2: 'Hoe anderen de Rust Reset gebruiken',
+        rev1_quote: '“Na een dag voor de klas stond mijn hoofd altijd nog aan. De Avond Brain-Dump kost me echt maar vijf minuten aan de keukentafel, maar daarna merk ik dat ik veel rustiger de avond in ga.”',
+        rev1_role: 'Docent basisonderwijs · Utrecht',
+        rev2_quote: '“Ik had echt geen puf voor een dik boek. Dit werkboek is lekker compact en nuchter. Vooral de pauze-oefening van 3 minuten en de grensscripts voor collega’s heb ik meteen gebruikt.”',
+        rev2_role: 'Verpleegkundige · Gent',
+        rev3_quote: '“Eindelijk iets zonder zweverig gedoe. Het voelt niet als een extra taak die ik moet afvinken, maar als een fijne manier om mijn werkdag echt af te sluiten voordat ik op de bank plof.”',
+        rev3_role: 'Grafisch ontwerper · Haarlem',
+
+        chk_eyebrow: 'Direct starten',
+        chk_sub: 'Directe digitale levering per e-mail · Geen verzendkosten',
+        chk_prod_title: 'Compleet PDF-Werkboek (20–25 pagina’s)',
+        chk_b1: '✓ De 3-Stappen Rustmethode (ochtend, pauze & avond)',
+        chk_b2: '✓ Avond Brain-Dump Sheet (digitaal & printklaar A4)',
+        chk_b3: '✓ Nederlandstalige Werk-Privé Grensscripts',
+        chk_b4: '✓ 14-Dagen Rust-Tracker',
+        bump_title: 'Ja, voeg de 3 Nederlandstalige Audio-Ontspanningsgidsen toe',
+        bump_price: '+€9 incl. BTW',
+        bump_desc: 'Drie rustige luistergidsen (5–10 minuten per stuk) voor na het werk, tijdens een korte pauze of voor het slapengaan. Fijn voor momenten waarop je even helemaal geen scherm wilt zien.',
+        chk_total_label: 'Totaalbedrag (incl. BTW)',
+        chk_email_label: 'E-mailadres (verplicht voor directe PDF-levering) *',
+        chk_name_label: 'Voornaam (optioneel)',
+        chk_name_ph: 'Bijv. Sanne',
+        chk_wa_label: 'WhatsApp-nummer (optioneel)',
+        chk_email_err: 'Vul een geldig e-mailadres in zodat we het werkboek direct kunnen toesturen.',
+        chk_btn: 'Afrekenen via PayPal / iDEAL / Kaart',
+        chk_processing: 'Bezig met verbinden met PayPal...',
+        chk_paid_ok: 'Betaling ontvangen! Je PDF-werkboek is onderweg naar je e-mailadres. Je kunt het ook direct hieronder openen:',
+        chk_download_now: 'Open & download je PDF-werkboek direct →',
+        chk_trust: 'Veilig betalen via PayPal (ook met iDEAL of kaart) – Directe digitale levering + 100% aankoopbescherming.',
+        rev_privacy_note: 'E-mailadressen worden afgeschermd voor je privacy. Heb je het werkboek gekocht? Dan krijgt je review automatisch het label <strong>Geverifieerde koper</strong>. Gebruik hetzelfde e-mailadres om je review later aan te passen.',
+        rev_form_title: 'Deel of wijzig jouw ervaring',
+        rev_email_label: 'Jouw e-mailadres (blijft privé) *',
+        rev_rating_label: 'Beoordeling *',
+        rev_comment_label: 'Jouw eerlijke ervaring *',
+        rev_comment_ph: 'Schrijf hier kort wat het werkboek voor jou doet...',
+        rev_update_prompt: 'Er staat al een review op dit e-mailadres. Wil je jouw review bijwerken?',
+        rev_update_yes: 'Ja, bijwerken',
+        rev_update_cancel: 'Annuleren',
+        rev_submit_btn: 'Review plaatsen',
+        rev_processing: 'Bezig met opslaan...',
+        rev_err_email: 'Vul een geldig e-mailadres in.',
+        rev_err_rating: 'Kies eerst een aantal sterren (1–5).',
+        rev_err_comment: 'Schrijf een korte toelichting bij je review.',
+        rev_saved_new: 'Bedankt! Je review is toegevoegd.',
+        rev_saved_update: 'Je review is bijgewerkt.',
+        rev_verified_badge: '✓ Geverifieerde koper',
+
+        faq_eyebrow: 'Duidelijkheid vooraf',
+        faq_h2: 'Veelgestelde vragen',
+        faq1_q: '1. Hoe ontvang ik de PDF na mijn betaling?',
+        faq1_a: 'Direct na het afronden van je betaling ontvang je een e-mail met een persoonlijke downloadlink. Je kunt het PDF-werkboek (en eventueel de 3 audiobestanden) meteen openen op je telefoon, tablet of laptop, of uitprinten op A4-formaat.',
+        faq2_q: '2. Is dit een lang e-book dat veel tijd kost om te lezen?',
+        faq2_a: 'Nee, bewust niet. Het werkboek telt 20 tot 25 overzichtelijke pagina’s. Er staat geen onnodige theorie in; je bladert er binnen een kwartier doorheen en kunt de korte oefeningen en invulbladen meteen dezelfde avond gebruiken.',
+        faq3_q: '3. Hoeveel tijd heb ik er per dag voor nodig?',
+        faq3_a: 'Reken op 3 tot 10 minuten per dag. Je kiest zelf wat op dat moment past: een snelle adem- of schouderreset van 3 minuten tussen twee afspraken door, of een Brain-Dump van 5–10 minuten na werktijd.',
+        faq4_q: '4. Kan ik betalen zonder PayPal-account of met iDEAL?',
+        faq4_a: 'Ja. Via PayPal Checkout kun je naast een PayPal-account ook direct afrekenen met <strong>iDEAL</strong> (Nederland) of als gast met een <strong>Visa- of Mastercard-betaalkaart</strong> (ook geschikt voor België/Vlaanderen), zonder dat je een PayPal-account hoeft aan te maken.',
+        faq5_q: '5. Is dit een vervanging voor therapie of een medische behandeling bij burn-out?',
+        faq5_a: 'Nee. <em>De 10-Minuten Rust Reset</em> is een praktisch hulpmiddel voor dagelijkse ontspanning en het loslaten van alledaagse werkdrukte. Het is nadrukkelijk geen medische of psychologische behandeling. Heb je aanhoudende gezondheidsklachten of vermoed je een burn-out? Neem dan altijd contact op met je huisarts of bedrijfsarts.',
+        faq6_q: '6. Wat is het retourbeleid voor digitale producten?',
+        faq6_a: 'Omdat het om een digitaal product gaat dat direct na betaling wordt geleverd en gedownload, vervalt het wettelijke herroepingsrecht van 14 dagen zodra de download start (conform de EU-consumentenregels voor digitale inhoud, waarmee je bij aankoop instemt). Heb je een technisch probleem met openen of downloaden? Mail ons gerust, dan helpen we je direct verder.',
+
+        foot_privacy: 'Privacybeleid (AVG)',
+        foot_terms: 'Algemene Voorwaarden',
+        foot_contact: 'Contact',
+        foot_disclaimer: '<strong>Disclaimer:</strong> Dit digitale werkboek en de bijbehorende audiobestanden zijn bedoeld als praktisch hulpmiddel voor dagelijkse ontspanning en niet als medisch, psychologisch of therapeutisch advies. Raadpleeg bij lichamelijke of psychische klachten altijd een huisarts of erkende zorgverlener.',
+        foot_rights: 'Alle rechten voorbehouden.'
+      },
+      en: {
+        page_title: 'The 10-Minute Calm Reset — Relax without effort',
+        brand: 'The 10-Minute Calm Reset',
+        nav_who: 'Who it’s for',
+        nav_what: 'What’s inside',
+        nav_reviews: 'Reviews',
+        nav_faq: 'FAQ',
+        nav_cta: 'Get started',
+
+        hero_badge: 'Practical PDF Workbook · Instant download',
+        hero_h1: 'Leave your workday behind in 10 minutes — without forcing yourself to relax.',
+        hero_sub: 'Not a 200-page theory book, but a down-to-earth, actionable PDF workbook (20–25 pages). Made for working women who want mental quiet in the evening, without complicated routines.',
+        hero_cta: 'Download now for €29',
+        vat_paren: '(incl. VAT)',
+        vat_plain: 'incl. VAT',
+        hero_meta: 'Instant inbox delivery · Readable on phone, tablet & A4 print',
+        hero_pay_label: 'Pay securely with:',
+
+        mockup_a4_title: '14-Day Tracker',
+        mockup_a4_tag: 'A4 Print',
+        mockup_a4_quote: '“What can wait until tomorrow?”',
+        mockup_tab_eyebrow: 'Workbook · 24 pages',
+        mockup_tab_sub: 'Relax without effort after a busy workday.',
+        mockup_tab_b1: '✓ 3-Step Calm Method',
+        mockup_tab_b2: '✓ Evening Brain-Dump',
+        mockup_tab_b3: '✓ Work-Life Scripts',
+        mockup_tab_footer: 'Instant PDF download',
+
+        prob_eyebrow: 'Let’s be honest',
+        prob_h2: 'Does this sound familiar at the end of your workday?',
+        prob_1: '<strong>Your laptop closes at 5:00 PM, but your mind keeps running for hours.</strong> On your commute, while cooking, or on the couch, to-dos, emails, and conversations with colleagues keep looping.',
+        prob_2: '<strong>You’re simply too tired for a 200-page self-help book.</strong> A dense book full of theory ends up on your nightstand after two chapters — and quietly makes you feel like you have one more thing you “should” be doing.',
+        prob_3: '<strong>The harder you try to “clear your mind,” the more restless you feel.</strong> Sitting still and forcing yourself not to think about tomorrow only creates more tension.',
+        prob_4: '<strong>You don’t want airy promises or an hour-long morning routine.</strong> You just want something grounded and realistic that fits around work, family, and daily life.',
+        prob_closing: 'Relaxation doesn’t have to be another project on your to-do list. It starts with small, realistic transition moments.',
+
+        sol_eyebrow: 'The 3-Step Calm Method',
+        sol_h2: 'What’s actually inside the workbook?',
+        sol_intro: '<em>The 10-Minute Calm Reset</em> is built around <strong>low-effort relaxation</strong>: instead of fighting your thoughts, you use three practical steps (noticing, a brief physical release, and mentally parking tasks) to transition from work to your own time.',
+        card1_title: 'Morning, Break & Evening Routines (3–10 min)',
+        card1_desc: 'Short, practical exercises for busy days. From a 3-minute reset between meetings to a calm wind-down at the end of your workday.',
+        card2_title: 'The Evening Brain-Dump Sheet',
+        card2_desc: 'A clean worksheet that lets you get open loops, worries, and to-dos out of your head and onto paper in five minutes, so you can leave them until tomorrow.',
+        card3_title: 'Dutch Work-Life Boundary Scripts',
+        card3_desc: 'Ready-to-use, friendly yet clear phrasing for email, Teams/Slack, or conversations — so you can say “no” or step offline after 5:30 PM without guilt.',
+        card4_title: 'Printable 14-Day Calm Tracker',
+        card4_desc: 'A calm A4 overview for two weeks. No strict streaks or performance pressure — just an easy way to notice which brief reset works best for you.',
+
+        rev_eyebrow: 'Experiences',
+        rev_h2: 'How others use the Calm Reset',
+        rev1_quote: '“After a full day of teaching, my mind was always still racing. The Evening Brain-Dump genuinely takes five minutes at the kitchen table, and I notice I head into my evening much calmer.”',
+        rev1_role: 'Primary school teacher · Utrecht',
+        rev2_quote: '“I really didn’t have the energy for a thick book. This workbook is compact and down-to-earth. I used the 3-minute break reset and the boundary scripts for colleagues right away.”',
+        rev2_role: 'Nurse · Ghent',
+        rev3_quote: '“Finally something without any fluff. It doesn’t feel like another chore to check off, just a gentle way to actually close out my workday before I sit on the couch.”',
+        rev3_role: 'Graphic designer · Haarlem',
+
+        chk_eyebrow: 'Get started',
+        chk_sub: 'Instant digital delivery by email · No shipping fees',
+        chk_prod_title: 'Complete PDF Workbook (20–25 pages)',
+        chk_b1: '✓ The 3-Step Calm Method (morning, break & evening)',
+        chk_b2: '✓ Evening Brain-Dump Sheet (digital & A4 printable)',
+        chk_b3: '✓ Dutch Work-Life Boundary Scripts',
+        chk_b4: '✓ 14-Day Calm Tracker',
+        bump_title: 'Yes, add the 3 Dutch Audio Relaxation Guides',
+        bump_price: '+€9 incl. VAT',
+        bump_desc: 'Three calm guided audio tracks (5–10 minutes each, spoken in Dutch) for after work, a short break, or before sleep. Ideal when you don’t want to look at a screen.',
+        chk_total_label: 'Total (incl. VAT)',
+        chk_email_label: 'Email address (required for instant PDF delivery) *',
+        chk_name_label: 'First name (optional)',
+        chk_name_ph: 'e.g. Sanne',
+        chk_wa_label: 'WhatsApp number (optional)',
+        chk_email_err: 'Please enter a valid email address so we can send your workbook right away.',
+        chk_btn: 'Pay with PayPal / iDEAL / Card',
+        chk_processing: 'Connecting to PayPal...',
+        chk_paid_ok: 'Payment received! Your PDF workbook is on its way to your inbox. You can also open it directly below:',
+        chk_download_now: 'Open & download your PDF workbook now →',
+        chk_trust: 'Secure payment via PayPal (including iDEAL or card) – Instant digital delivery + 100% buyer protection.',
+        rev_privacy_note: 'Email addresses are masked for your privacy. Purchased the workbook? Your review automatically receives a <strong>Verified Buyer</strong> badge. Use the same email to edit your review anytime.',
+        rev_form_title: 'Share or edit your experience',
+        rev_email_label: 'Your email address (kept private) *',
+        rev_rating_label: 'Rating *',
+        rev_comment_label: 'Your honest review *',
+        rev_comment_ph: 'Briefly share how the workbook helps you...',
+        rev_update_prompt: 'A review already exists for this email. Do you want to update it?',
+        rev_update_yes: 'Yes, update',
+        rev_update_cancel: 'Cancel',
+        rev_submit_btn: 'Submit review',
+        rev_processing: 'Saving...',
+        rev_err_email: 'Please enter a valid email address.',
+        rev_err_rating: 'Please select a star rating (1–5) first.',
+        rev_err_comment: 'Please write a short comment for your review.',
+        rev_saved_new: 'Thank you! Your review has been added.',
+        rev_saved_update: 'Your review has been updated.',
+        rev_verified_badge: '✓ Verified Buyer',
+
+        faq_eyebrow: 'Clear answers',
+        faq_h2: 'Frequently asked questions',
+        faq1_q: '1. How do I receive the PDF after paying?',
+        faq1_a: 'Immediately after completing your payment, you’ll receive an email with a personal download link. You can open the PDF workbook (and the 3 audio files, if added) right away on your phone, tablet, or laptop, or print it on A4 paper.',
+        faq2_q: '2. Is this a long e-book that takes hours to read?',
+        faq2_a: 'No, intentionally not. The workbook is 20 to 25 concise pages. There’s no filler theory — you can read through it in 15 minutes and start using the short exercises and worksheets the very same evening.',
+        faq3_q: '3. How much time does it take each day?',
+        faq3_a: 'Plan for 3 to 10 minutes a day. You pick whatever fits your schedule: a quick 3-minute breathing or shoulder reset between meetings, or a 5–10 minute Brain-Dump after work.',
+        faq4_q: '4. Can I pay without a PayPal account or with iDEAL?',
+        faq4_a: 'Yes. Through PayPal Checkout, you can pay with a PayPal account, directly with <strong>iDEAL</strong> (Netherlands), or as a guest using a <strong>Visa or Mastercard debit/credit card</strong> (also great for Belgium/Flanders) without creating a PayPal account.',
+        faq5_q: '5. Is this a replacement for therapy or medical treatment for burnout?',
+        faq5_a: 'No. <em>The 10-Minute Calm Reset</em> is a practical tool for everyday relaxation and unwinding from daily work pressure. It is strictly not medical or psychological care. If you experience persistent health symptoms or suspect burnout, please consult your GP or occupational physician.',
+        faq6_q: '6. What is the refund policy for digital products?',
+        faq6_a: 'Because this is a digital product delivered and downloaded immediately after payment, the 14-day statutory right of withdrawal expires once the download begins (in accordance with EU consumer rules for digital content, which you agree to at checkout). If you have any technical trouble opening or downloading your files, email us and we’ll help right away.',
+
+        foot_privacy: 'Privacy Policy (GDPR)',
+        foot_terms: 'Terms & Conditions',
+        foot_contact: 'Contact',
+        foot_disclaimer: '<strong>Disclaimer:</strong> This digital workbook and accompanying audio files are intended as a practical tool for daily relaxation and do not constitute medical, psychological, or therapeutic advice. Always consult a doctor or qualified healthcare professional for physical or mental health concerns.',
+        foot_rights: 'All rights reserved.'
+      }
+    };
+
+    const langBtn = document.getElementById('lang-toggle-btn');
+    const pillNl = document.getElementById('lang-pill-nl');
+    const pillEn = document.getElementById('lang-pill-en');
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = translations[lang];
+      document.documentElement.lang = lang;
+      document.title = dict.page_title;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+
+      // Update active indicator on NL / EN pill
+      if (lang === 'nl') {
+        pillNl.className = 'text-sage-dark underline underline-offset-2';
+        pillEn.className = 'text-charcoal-light';
+      } else {
+        pillNl.className = 'text-charcoal-light';
+        pillEn.className = 'text-sage-dark underline underline-offset-2';
+      }
+
+      // Refresh formatted price in total & demo notice
+      updateDisplayedTotal();
+    }
+
+    langBtn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'nl' ? 'en' : 'nl');
+    });
+
+    // -------------------------
+    // 2. FAQ ACCORDION LOGICA
+    // -------------------------
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+
+        document.querySelectorAll('.faq-item').forEach((el) => {
+          el.setAttribute('data-open', 'false');
+          el.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // -------------------------
+    // 3. ORDER BUMP, SUPABASE GLOBAL_PRODUCT & PAYPAL CHECKOUT
+    // -------------------------
+    const SUPABASE_URL = 'https://nlrgdhpmsittuwiiindq.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5scmdkaHBtc2l0dHV3aWlpbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0NDM2MDUsImV4cCI6MjA4OTgwMzYwNX0.2zDvAe28Ho3BWUZC2Sxk7-PopwW0do2139xelPgEwLo';
+    const PIXEL_ID = '1749197952320359'; // dutchebook (cpai dutch)
+
+    const BASE_PRICE = 29;
+    const AUDIO_BUMP_PRICE = 9;
+    const bumpCheckbox = document.getElementById('order-bump-audio');
+    const totalEl = document.getElementById('checkout-total');
+    const paypalBtn = document.getElementById('paypal-checkout-btn');
+    const paypalBtnText = document.getElementById('paypal-btn-text');
+    const statusNotice = document.getElementById('paypal-status-notice');
+    const checkoutError = document.getElementById('checkout-error');
+
+    function getCurrentTotal() {
+      return bumpCheckbox.checked ? BASE_PRICE + AUDIO_BUMP_PRICE : BASE_PRICE;
+    }
+
+    function formatEuro(amount) {
+      const sep = currentLang === 'nl' ? ',' : '.';
+      return '€' + amount.toFixed(2).replace('.', sep);
+    }
+
+    function updateDisplayedTotal() {
+      totalEl.textContent = formatEuro(getCurrentTotal());
+    }
+
+    bumpCheckbox.addEventListener('change', updateDisplayedTotal);
+
+    function getCookie(name) {
+      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return match ? decodeURIComponent(match[2]) : null;
+    }
+
+    function getFbcFbp() {
+      let fbc = getCookie('_fbc');
+      const fbp = getCookie('_fbp');
+      if (!fbc) {
+        const params = new URLSearchParams(window.location.search);
+        const fbclid = params.get('fbclid');
+        if (fbclid) fbc = `fb.1.${Date.now()}.${fbclid}`;
+      }
+      return { fbc, fbp };
+    }
+
+    async function sha256Hex(str) {
+      if (!window.crypto || !window.crypto.subtle || !str) return undefined;
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str.trim().toLowerCase()));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function handlePayPal() {
+      const email = document.getElementById('checkout-email').value.trim();
+      const rawName = document.getElementById('checkout-name').value.trim();
+      const rawPhone = document.getElementById('checkout-wa').value.trim();
+
+      if (!email || !email.includes('@')) {
+        checkoutError.classList.remove('hidden');
+        document.getElementById('checkout-email').focus();
+        return;
+      }
+      checkoutError.classList.add('hidden');
+
+      const userName = rawName || email.split('@')[0];
+      const cleanPhone = rawPhone.replace(/[^\d+]/g, '');
+      const includesAudio = bumpCheckbox.checked;
+      const totalAmount = getCurrentTotal();
+      const productName = includesAudio
+        ? 'dutchebook_audio - De 10-Minuten Rust Reset (PDF + 3 Audio)'
+        : 'dutchebook - De 10-Minuten Rust Reset (PDF)';
+
+      paypalBtn.disabled = true;
+      paypalBtnText.textContent = translations[currentLang].chk_processing;
+
+      const { fbc, fbp } = getFbcFbp();
+
+      // 1. Meta Pixel + CAPI AddPaymentInfo (pixel 1749197952320359 / cpai dutch)
+      try {
+        if (typeof fbq === 'function') {
+          fbq('track', 'AddPaymentInfo', {
+            content_name: productName,
+            value: totalAmount,
+            currency: 'EUR'
+          });
+        }
+        const externalId = await sha256Hex(email);
+        await fetch(`${SUPABASE_URL}/functions/v1/capi-universal`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          },
+          body: JSON.stringify({
+            pixelId: PIXEL_ID,
+            eventName: 'AddPaymentInfo',
+            eventSourceUrl: window.location.href,
+            customData: { content_name: productName, value: totalAmount, currency: 'EUR' },
+            userData: { fbc, fbp, fn: userName, ph: cleanPhone || undefined, em: email, external_id: externalId }
+          })
+        });
+      } catch (capiErr) {
+        console.warn('AddPaymentInfo CAPI warning:', capiErr);
+      }
+
+      // 2. Create PayPal Payment via tripay-create-payment (inserts UNPAID into global_product)
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/tripay-create-payment`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          },
+          body: JSON.stringify({
+            subscriptionType: 'universal',
+            paymentMethod: 'PAYPAL',
+            userName: userName,
+            userEmail: email,
+            phoneNumber: cleanPhone || '0000000000',
+            address: 'Digital',
+            province: 'Digital',
+            kota: 'Digital',
+            kecamatan: 'Digital',
+            kodePos: '00000',
+            amount: totalAmount,
+            currency: 'EUR',
+            quantity: 1,
+            productName: productName,
+            fbc: fbc,
+            fbp: fbp,
+            pageUrl: window.location.href,
+            returnUrl: window.location.origin + window.location.pathname,
+            cancelUrl: window.location.origin + window.location.pathname + '#checkout'
+          })
+        });
+
+        const data = await res.json();
+        if (!data.success || !data.checkoutUrl) {
+          throw new Error(data.error || 'PayPal init failed');
+        }
+
+        window.location.href = data.checkoutUrl;
+      } catch (err) {
+        paypalBtn.disabled = false;
+        paypalBtnText.textContent = translations[currentLang].chk_btn;
+        statusNotice.textContent = 'Error: ' + err.message;
+        statusNotice.classList.remove('hidden');
+      }
+    }
+
+    // 4. PayPal Return Handler (?token=ORDER_ID -> tripay-callback CAPTURE_PAYPAL -> global_product PAID + email/WA)
+    (async function handlePayPalReturn() {
+      const params = new URLSearchParams(window.location.search);
+      const paypalOrderId = params.get('token');
+      if (!paypalOrderId) return;
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/tripay-callback`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          },
+          body: JSON.stringify({
+            action: 'CAPTURE_PAYPAL',
+            orderId: paypalOrderId
+          })
+        });
+        const result = await res.json();
+        if (res.ok && result.success) {
+          const downloadUrl = 'https://drive.google.com/drive/folders/13AgH5AMAILUbZsYc_TEs7P0iZe6ZTb6R?usp=sharing';
+          statusNotice.innerHTML = `
+            <span class="block mb-3 font-medium">${translations[currentLang].chk_paid_ok}</span>
+            <a href="${downloadUrl}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center rounded-lg bg-sage hover:bg-sage-dark text-white font-semibold px-5 py-2.5 text-sm transition-colors">
+              ${translations[currentLang].chk_download_now}
+            </a>
+          `;
+          statusNotice.classList.remove('hidden');
+          document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+        }
+      } catch (e) {
+        console.warn('PayPal capture return check:', e);
+      }
+    })();
+
+    // -------------------------
+    // 5. REVIEWS_DUTCHAETHER (UNIEKE KOPER + BEWERKEN + VERIFIED BADGE)
+    // -------------------------
+    let selectedReviewRating = 0;
+    let pendingReviewUpdate = null;
+
+    const starButtons = document.querySelectorAll('.review-star');
+    const reviewSubmitBtn = document.getElementById('review-submit-btn');
+    const reviewConfirmBox = document.getElementById('review-update-confirm');
+    const reviewFeedback = document.getElementById('review-feedback');
+    const dbReviewsGrid = document.getElementById('db-reviews-grid');
+
+    function renderStarSelection(rating) {
+      selectedReviewRating = rating;
+      starButtons.forEach((btn) => {
+        const val = parseInt(btn.getAttribute('data-star'), 10);
+        btn.style.color = val <= rating ? '#6B8E78' : '#E5DFD5';
+      });
+    }
+
+    starButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        renderStarSelection(parseInt(btn.getAttribute('data-star'), 10));
+      });
+    });
+
+    function maskReviewerEmail(email, fallbackName) {
+      if (email && email.includes('@')) {
+        const parts = email.split('@');
+        const namePart = parts[0];
+        const showLen = Math.max(3, Math.floor(namePart.length / 2));
+        return `${namePart.slice(0, showLen)}***@${parts[1]}`;
+      }
+      return fallbackName || 'Verified';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showReviewFeedback(msg, isError) {
+      reviewFeedback.textContent = msg;
+      reviewFeedback.className = isError
+        ? 'text-xs rounded-lg px-3.5 py-2.5 text-red-700 bg-red-50 border border-red-200'
+        : 'text-xs rounded-lg px-3.5 py-2.5 text-sage-dark bg-sage-light border border-sage/30';
+      reviewFeedback.classList.remove('hidden');
+    }
+
+    async function fetchDutchReviews() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews_dutchaether?select=*&order=created_at.desc&limit=12`, {
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (!Array.isArray(rows) || rows.length === 0) {
+          dbReviewsGrid.classList.add('hidden');
+          return;
+        }
+
+        const verifiedLabel = translations[currentLang].rev_verified_badge;
+        dbReviewsGrid.innerHTML = rows.map((r) => {
+          const stars = '★'.repeat(Math.max(1, Math.min(5, r.rating || 5))) + '☆'.repeat(Math.max(0, 5 - (r.rating || 5)));
+          const displayName = escapeHtml(maskReviewerEmail(r.user_email, r.name));
+          const badgeHtml = r.is_verified
+            ? `<span class="inline-flex items-center rounded-full bg-sage-light text-sage-dark text-[11px] font-semibold px-2.5 py-0.5">${verifiedLabel}</span>`
+            : '';
+          return `
+            <article class="bg-cream rounded-2xl p-6 border border-cream-dark flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-sm tracking-wider text-sage-dark">${stars}</span>
+                  ${badgeHtml}
+                </div>
+                <p class="text-charcoal text-sm sm:text-base leading-relaxed mb-6">“${escapeHtml(r.comment)}”</p>
+              </div>
+              <div class="border-t border-cream-dark pt-4">
+                <p class="font-semibold text-sm text-charcoal">${displayName}</p>
+                <p class="text-xs text-charcoal-light">${escapeHtml(r.country || 'NL')}</p>
+              </div>
+            </article>
+          `;
+        }).join('');
+        dbReviewsGrid.classList.remove('hidden');
+      } catch (e) {
+        console.warn('Could not load reviews_dutchaether:', e);
+      }
+    }
+
+    async function submitDutchReview(confirmedEmail) {
+      const emailInput = document.getElementById('review-email');
+      const commentInput = document.getElementById('review-comment');
+      const emailToUse = (confirmedEmail || emailInput.value).trim().toLowerCase();
+      const comment = commentInput.value.trim();
+
+      if (!emailToUse || !emailToUse.includes('@')) {
+        showReviewFeedback(translations[currentLang].rev_err_email, true);
+        return;
+      }
+      if (!selectedReviewRating) {
+        showReviewFeedback(translations[currentLang].rev_err_rating, true);
+        return;
+      }
+      if (!comment) {
+        showReviewFeedback(translations[currentLang].rev_err_comment, true);
+        return;
+      }
+
+      reviewSubmitBtn.disabled = true;
+      reviewSubmitBtn.textContent = translations[currentLang].rev_processing;
+      reviewFeedback.classList.add('hidden');
+
+      try {
+        // 1. Check if review already exists for this unique email
+        const existingRes = await fetch(`${SUPABASE_URL}/rest/v1/reviews_dutchaether?user_email=eq.${encodeURIComponent(emailToUse)}&select=*`, {
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+        const existingRows = existingRes.ok ? await existingRes.json() : [];
+        const existingReview = existingRows[0] || null;
+
+        if (existingReview && !confirmedEmail) {
+          pendingReviewUpdate = { email: emailToUse, id: existingReview.id };
+          reviewConfirmBox.classList.remove('hidden');
+          reviewSubmitBtn.disabled = false;
+          reviewSubmitBtn.textContent = translations[currentLang].rev_submit_btn;
+          return;
+        }
+
+        // 2. Check global_product for PAID status to auto-verify real buyers
+        let isVerifiedFlag = Boolean(existingReview && existingReview.is_verified);
+        if (!isVerifiedFlag) {
+          const paidRes = await fetch(`${SUPABASE_URL}/rest/v1/global_product?email=eq.${encodeURIComponent(emailToUse)}&status=eq.PAID&select=status&limit=1`, {
+            headers: {
+              'apikey': SUPABASE_ANON_KEY,
+              'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+            }
+          });
+          const paidRows = paidRes.ok ? await paidRes.json() : [];
+          if (paidRows.length > 0) isVerifiedFlag = true;
+        }
+
+        const payload = {
+          user_email: emailToUse,
+          name: emailToUse.split('@')[0],
+          rating: selectedReviewRating,
+          comment: comment,
+          country: currentLang.toUpperCase(),
+          is_verified: isVerifiedFlag
+        };
+
+        if (existingReview) {
+          const updRes = await fetch(`${SUPABASE_URL}/rest/v1/reviews_dutchaether?id=eq.${existingReview.id}`, {
+            method: 'PATCH',
+            headers: {
+              'apikey': SUPABASE_ANON_KEY,
+              'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+              'Content-Type': 'application/json',
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!updRes.ok) throw new Error('Update failed');
+          showReviewFeedback(translations[currentLang].rev_saved_update, false);
+        } else {
+          const insRes = await fetch(`${SUPABASE_URL}/rest/v1/reviews_dutchaether`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_ANON_KEY,
+              'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+              'Content-Type': 'application/json',
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!insRes.ok) throw new Error('Insert failed');
+          showReviewFeedback(translations[currentLang].rev_saved_new, false);
+        }
+
+        reviewConfirmBox.classList.add('hidden');
+        pendingReviewUpdate = null;
+        await fetchDutchReviews();
+      } catch (err) {
+        showReviewFeedback('Error: ' + err.message, true);
+      } finally {
+        reviewSubmitBtn.disabled = false;
+        reviewSubmitBtn.textContent = translations[currentLang].rev_submit_btn;
+      }
+    }
+
+    reviewSubmitBtn.addEventListener('click', () => submitDutchReview());
+    document.getElementById('review-confirm-yes').addEventListener('click', () => {
+      if (pendingReviewUpdate) submitDutchReview(pendingReviewUpdate.email);
+    });
+    document.getElementById('review-confirm-no').addEventListener('click', () => {
+      pendingReviewUpdate = null;
+      reviewConfirmBox.classList.add('hidden');
+    });
+
+    // Re-render DB review badges when switching NL / EN
+    const origApplyLanguage = applyLanguage;
+    applyLanguage = function (lang) {
+      origApplyLanguage(lang);
+      fetchDutchReviews();
+    };
+
+    fetchDutchReviews();
+  </script>
+
+</body>
+</html>
