@@ -902,6 +902,7 @@
         rev_err_email: 'Vul een geldig e-mailadres in.',
         rev_err_rating: 'Kies eerst een aantal sterren (1–5).',
         rev_err_comment: 'Schrijf een korte toelichting bij je review.',
+        rev_err_not_paid: 'Alleen geverifieerde kopers kunnen een review plaatsen. Gebruik het e-mailadres waarmee je hebt betaald.',
         rev_saved_new: 'Bedankt! Je review is toegevoegd.',
         rev_saved_update: 'Je review is bijgewerkt.',
         rev_verified_badge: '✓ Geverifieerde koper',
@@ -1019,6 +1020,7 @@
         rev_err_email: 'Please enter a valid email address.',
         rev_err_rating: 'Please select a star rating (1–5) first.',
         rev_err_comment: 'Please write a short comment for your review.',
+        rev_err_not_paid: 'Only verified buyers can submit a review. Please use the email address you used to purchase.',
         rev_saved_new: 'Thank you! Your review has been added.',
         rev_saved_update: 'Your review has been updated.',
         rev_verified_badge: '✓ Verified Buyer',
@@ -1421,7 +1423,20 @@
       reviewFeedback.classList.add('hidden');
 
       try {
-        // 1. Check if review already exists for this unique email
+        // 1. Verify buyer has a PAID order in global_product BEFORE allowing insert/update
+        const paidRes = await fetch(`${SUPABASE_URL}/rest/v1/global_product?email=eq.${encodeURIComponent(emailToUse)}&status=eq.PAID&select=status&limit=1`, {
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+        const paidRows = paidRes.ok ? await paidRes.json() : [];
+        if (!Array.isArray(paidRows) || paidRows.length === 0) {
+          showReviewFeedback(translations[currentLang].rev_err_not_paid, true);
+          return;
+        }
+
+        // 2. Check if review already exists for this unique email
         const existingRes = await fetch(`${SUPABASE_URL}/rest/v1/reviews_dutchaether?user_email=eq.${encodeURIComponent(emailToUse)}&select=*`, {
           headers: {
             'apikey': SUPABASE_ANON_KEY,
@@ -1434,22 +1449,7 @@
         if (existingReview && !confirmedEmail) {
           pendingReviewUpdate = { email: emailToUse, id: existingReview.id };
           reviewConfirmBox.classList.remove('hidden');
-          reviewSubmitBtn.disabled = false;
-          reviewSubmitBtn.textContent = translations[currentLang].rev_submit_btn;
           return;
-        }
-
-        // 2. Check global_product for PAID status to auto-verify real buyers
-        let isVerifiedFlag = Boolean(existingReview && existingReview.is_verified);
-        if (!isVerifiedFlag) {
-          const paidRes = await fetch(`${SUPABASE_URL}/rest/v1/global_product?email=eq.${encodeURIComponent(emailToUse)}&status=eq.PAID&select=status&limit=1`, {
-            headers: {
-              'apikey': SUPABASE_ANON_KEY,
-              'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-            }
-          });
-          const paidRows = paidRes.ok ? await paidRes.json() : [];
-          if (paidRows.length > 0) isVerifiedFlag = true;
         }
 
         const payload = {
@@ -1458,7 +1458,7 @@
           rating: selectedReviewRating,
           comment: comment,
           country: currentLang.toUpperCase(),
-          is_verified: isVerifiedFlag
+          is_verified: true
         };
 
         if (existingReview) {
@@ -1472,7 +1472,7 @@
             },
             body: JSON.stringify(payload)
           });
-          if (!updRes.ok) throw new Error('Update failed');
+          if (!updRes.ok) throw new Error(translations[currentLang].rev_err_not_paid);
           showReviewFeedback(translations[currentLang].rev_saved_update, false);
         } else {
           const insRes = await fetch(`${SUPABASE_URL}/rest/v1/reviews_dutchaether`, {
@@ -1485,7 +1485,7 @@
             },
             body: JSON.stringify(payload)
           });
-          if (!insRes.ok) throw new Error('Insert failed');
+          if (!insRes.ok) throw new Error(translations[currentLang].rev_err_not_paid);
           showReviewFeedback(translations[currentLang].rev_saved_new, false);
         }
 
