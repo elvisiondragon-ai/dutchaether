@@ -416,14 +416,44 @@
     -->
     <section id="ervaringen" class="py-16 sm:py-20 bg-white border-y border-cream-dark px-5 sm:px-8">
       <div class="max-w-5xl mx-auto">
-        <div class="text-center max-w-xl mx-auto mb-10">
+        <div class="text-center max-w-xl mx-auto mb-8">
           <span class="text-xs font-semibold uppercase tracking-widest text-sage-dark" data-i18n="rev_eyebrow">Ervaringen</span>
           <h2 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-2" data-i18n="rev_h2">
             Hoe anderen de Rust Reset gebruiken
           </h2>
-          <p class="text-xs sm:text-sm text-charcoal-light mt-3 leading-relaxed" data-i18n-html="rev_privacy_note">
-            E-mailadressen worden afgeschermd voor je privacy. Heb je het werkboek gekocht? Dan krijgt je review automatisch het label <strong>Geverifieerde koper</strong>. Gebruik hetzelfde e-mailadres om je review later aan te passen.
-          </p>
+        </div>
+
+        <!-- Gemiddelde Beoordeling Bovenaan -->
+        <div class="max-w-2xl mx-auto mb-6 bg-cream rounded-2xl p-5 sm:p-6 border border-cream-dark flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div id="reviews-avg-score" class="font-serif text-4xl font-semibold text-charcoal leading-none">4.8</div>
+            <div>
+              <div class="text-base tracking-wider text-sage-dark" aria-label="4.8 van 5 sterren">★★★★★</div>
+              <p id="reviews-avg-count" class="text-xs sm:text-sm text-charcoal-light mt-0.5">
+                Gebaseerd op 20 geverifieerde reviews
+              </p>
+            </div>
+          </div>
+          <span class="inline-flex items-center rounded-full bg-sage-light text-sage-dark text-xs font-semibold px-3.5 py-1.5" data-i18n="rev_verified_badge">
+            ✓ Geverifieerde koper
+          </span>
+        </div>
+
+        <!-- Dedicated Privacy & Permanence Banner -->
+        <div class="max-w-2xl mx-auto mb-10 rounded-2xl bg-sage-light/60 border border-sage/30 p-5 flex items-start gap-3.5">
+          <div class="w-8 h-8 rounded-full bg-white text-sage-dark flex items-center justify-center flex-shrink-0 mt-0.5 border border-sage/20">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-charcoal" data-i18n="rev_banner_title">
+              Schrijf je review na aankoop zodra je het effect ervaart.
+            </p>
+            <p class="text-xs sm:text-sm text-charcoal-light mt-1 leading-relaxed" data-i18n="rev_banner_desc">
+              We beschermen je privacy (je e-mailadres wordt afgeschermd) en garanderen dat jouw echte review blijvend op deze pagina blijft staan. Gebruik hetzelfde e-mailadres om je review later aan te passen.
+            </p>
+          </div>
         </div>
 
         <!-- Review Form (Unieke koper per e-mail, kan toevoegen & bewerken) -->
@@ -485,44 +515,16 @@
           </div>
         </div>
 
-        <!-- Dynamische Database Reviews (reviews_dutchaether) -->
-        <div id="db-reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 hidden"></div>
+        <!-- Dynamische Database Reviews (reviews_dutchaether, max 20 + Bekijk eerdere reviews) -->
+        <div id="db-reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 hidden"></div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-          <!-- Review 1: Onderwijs -->
-          <article class="bg-cream rounded-2xl p-6 border border-cream-dark flex flex-col justify-between">
-            <p class="text-charcoal text-sm sm:text-base leading-relaxed mb-6" data-i18n="rev1_quote">
-              “Na een dag voor de klas stond mijn hoofd altijd nog aan. De Avond Brain-Dump kost me echt maar vijf minuten aan de keukentafel, maar daarna merk ik dat ik veel rustiger de avond in ga.”
-            </p>
-            <div class="border-t border-cream-dark pt-4">
-              <p class="font-semibold text-sm text-charcoal">Sanne V. (31)</p>
-              <p class="text-xs text-charcoal-light" data-i18n="rev1_role">Docent basisonderwijs · Utrecht</p>
-            </div>
-          </article>
-
-          <!-- Review 2: Zorg -->
-          <article class="bg-cream rounded-2xl p-6 border border-cream-dark flex flex-col justify-between">
-            <p class="text-charcoal text-sm sm:text-base leading-relaxed mb-6" data-i18n="rev2_quote">
-              “Ik had echt geen puf voor een dik boek. Dit werkboek is lekker compact en nuchter. Vooral de pauze-oefening van 3 minuten en de grensscripts voor collega’s heb ik meteen gebruikt.”
-            </p>
-            <div class="border-t border-cream-dark pt-4">
-              <p class="font-semibold text-sm text-charcoal">Lotte D. (28)</p>
-              <p class="text-xs text-charcoal-light" data-i18n="rev2_role">Verpleegkundige · Gent</p>
-            </div>
-          </article>
-
-          <!-- Review 3: Creatief / Kantoor -->
-          <article class="bg-cream rounded-2xl p-6 border border-cream-dark flex flex-col justify-between">
-            <p class="text-charcoal text-sm sm:text-base leading-relaxed mb-6" data-i18n="rev3_quote">
-              “Eindelijk iets zonder zweverig gedoe. Het voelt niet als een extra taak die ik moet afvinken, maar als een fijne manier om mijn werkdag echt af te sluiten voordat ik op de bank plof.”
-            </p>
-            <div class="border-t border-cream-dark pt-4">
-              <p class="font-semibold text-sm text-charcoal">Maren K. (34)</p>
-              <p class="text-xs text-charcoal-light" data-i18n="rev3_role">Grafisch ontwerper · Haarlem</p>
-            </div>
-          </article>
-
+        <div id="reviews-show-more-wrap" class="text-center hidden">
+          <button type="button"
+                  id="toggle-all-reviews-btn"
+                  class="inline-flex items-center justify-center rounded-full border border-sage text-sage-dark hover:bg-sage hover:text-white text-sm font-semibold px-6 py-2.5 transition-colors"
+                  data-i18n="rev_show_more">
+            Bekijk eerdere reviews
+          </button>
         </div>
       </div>
     </section>
@@ -782,7 +784,7 @@
         <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-charcoal-light">
           <a href="#privacybeleid" class="hover:text-charcoal transition-colors" data-i18n="foot_privacy">Privacybeleid (AVG)</a>
           <a href="#algemene-voorwaarden" class="hover:text-charcoal transition-colors" data-i18n="foot_terms">Algemene Voorwaarden</a>
-          <a href="mailto:contact@jouwdomein.nl" class="hover:text-charcoal transition-colors" data-i18n="foot_contact">Contact</a>
+          <a href="mailto:support@elvisiongroup.com" class="hover:text-charcoal transition-colors">support@elvisiongroup.com</a>
         </div>
       </div>
 
@@ -796,6 +798,19 @@
       </div>
     </div>
   </footer>
+
+  <!-- Zwevende WhatsApp-knop (Renata) -->
+  <a id="wa-float-btn"
+     href="https://wa.me/62895325633487?text=Hallo%20Renata%2C%20ik%20heb%20een%20vraag%20over%20De%2010-Minuten%20Rust%20Reset."
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="WhatsApp Renata"
+     class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold text-xs sm:text-sm px-4 py-3 shadow-lg transition-transform hover:scale-105">
+    <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span data-i18n="wa_float_label">Vragen? Chat met Renata</span>
+  </a>
 
   <!-- =========================
        INTERACTIEVE SCRIPTS (TAALWISSEL, FAQ, ORDER BUMP & PAYPAL)
@@ -906,6 +921,12 @@
         rev_saved_new: 'Bedankt! Je review is toegevoegd.',
         rev_saved_update: 'Je review is bijgewerkt.',
         rev_verified_badge: '✓ Geverifieerde koper',
+        rev_banner_title: 'Schrijf je review na aankoop zodra je het effect ervaart.',
+        rev_banner_desc: 'We beschermen je privacy (je e-mailadres wordt afgeschermd) en garanderen dat jouw echte review blijvend op deze pagina blijft staan. Gebruik hetzelfde e-mailadres om je review later aan te passen.',
+        rev_avg_label: 'Gebaseerd op {n} geverifieerde reviews',
+        rev_show_more: 'Bekijk eerdere reviews',
+        rev_show_less: 'Toon minder reviews',
+        wa_float_label: 'Vragen? Chat met Renata',
 
         faq_eyebrow: 'Duidelijkheid vooraf',
         faq_h2: 'Veelgestelde vragen',
@@ -1024,6 +1045,12 @@
         rev_saved_new: 'Thank you! Your review has been added.',
         rev_saved_update: 'Your review has been updated.',
         rev_verified_badge: '✓ Verified Buyer',
+        rev_banner_title: 'Write your review after purchase once you feel the effect.',
+        rev_banner_desc: 'We protect your privacy (your email is masked) and assure you that your real review will stay published permanently. Use the same email address to edit your review anytime.',
+        rev_avg_label: 'Based on {n} verified reviews',
+        rev_show_more: 'Check previous reviews',
+        rev_show_less: 'Show fewer reviews',
+        wa_float_label: 'Questions? Chat with Renata',
 
         faq_eyebrow: 'Clear answers',
         faq_h2: 'Frequently asked questions',
@@ -1355,9 +1382,87 @@
       reviewFeedback.classList.remove('hidden');
     }
 
+    let allDbReviews = [];
+    let showAllReviews = false;
+    const reviewsShowMoreWrap = document.getElementById('reviews-show-more-wrap');
+    const toggleAllReviewsBtn = document.getElementById('toggle-all-reviews-btn');
+    const avgScoreEl = document.getElementById('reviews-avg-score');
+    const avgCountEl = document.getElementById('reviews-avg-count');
+
+    function formatReviewDate(isoDate) {
+      if (!isoDate) return '';
+      const d = new Date(isoDate);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleDateString(currentLang === 'nl' ? 'nl-NL' : 'en-US', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    function renderDutchReviews() {
+      if (!Array.isArray(allDbReviews) || allDbReviews.length === 0) {
+        dbReviewsGrid.classList.add('hidden');
+        reviewsShowMoreWrap.classList.add('hidden');
+        return;
+      }
+
+      const sum = allDbReviews.reduce((acc, r) => acc + (Number(r.rating) || 5), 0);
+      const avg = (sum / allDbReviews.length).toFixed(1);
+      if (avgScoreEl) avgScoreEl.textContent = avg;
+      if (avgCountEl) {
+        avgCountEl.textContent = translations[currentLang].rev_avg_label.replace('{n}', String(allDbReviews.length));
+      }
+
+      const visibleRows = showAllReviews ? allDbReviews : allDbReviews.slice(0, 20);
+      const verifiedLabel = translations[currentLang].rev_verified_badge;
+
+      dbReviewsGrid.innerHTML = visibleRows.map((r) => {
+        const stars = '★'.repeat(Math.max(1, Math.min(5, r.rating || 5))) + '☆'.repeat(Math.max(0, 5 - (r.rating || 5)));
+        const displayName = escapeHtml(maskReviewerEmail(r.user_email, r.name));
+        const dateStr = formatReviewDate(r.created_at);
+        const badgeHtml = r.is_verified
+          ? `<span class="inline-flex items-center rounded-full bg-sage-light text-sage-dark text-[11px] font-semibold px-2.5 py-0.5">${verifiedLabel}</span>`
+          : '';
+        return `
+          <article class="bg-cream rounded-2xl p-6 border border-cream-dark flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-sm tracking-wider text-sage-dark">${stars}</span>
+                ${badgeHtml}
+              </div>
+              <p class="text-charcoal text-sm sm:text-base leading-relaxed mb-6">“${escapeHtml(r.comment)}”</p>
+            </div>
+            <div class="border-t border-cream-dark pt-4 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-semibold text-sm text-charcoal">${displayName}</p>
+                <p class="text-xs text-charcoal-light">${escapeHtml(r.country || 'NL')}</p>
+              </div>
+              ${dateStr ? `<span class="text-[11px] text-charcoal-light">${escapeHtml(dateStr)}</span>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+      dbReviewsGrid.classList.remove('hidden');
+
+      if (allDbReviews.length > 20) {
+        reviewsShowMoreWrap.classList.remove('hidden');
+        toggleAllReviewsBtn.textContent = showAllReviews
+          ? translations[currentLang].rev_show_less
+          : translations[currentLang].rev_show_more;
+      } else {
+        reviewsShowMoreWrap.classList.add('hidden');
+      }
+    }
+
+    toggleAllReviewsBtn.addEventListener('click', () => {
+      showAllReviews = !showAllReviews;
+      renderDutchReviews();
+    });
+
     async function fetchDutchReviews() {
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews_dutchaether?select=*&order=created_at.desc&limit=50`, {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews_dutchaether?select=*&order=created_at.desc&limit=200`, {
           headers: {
             'apikey': SUPABASE_ANON_KEY,
             'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
@@ -1365,35 +1470,8 @@
         });
         if (!res.ok) return;
         const rows = await res.json();
-        if (!Array.isArray(rows) || rows.length === 0) {
-          dbReviewsGrid.classList.add('hidden');
-          return;
-        }
-
-        const verifiedLabel = translations[currentLang].rev_verified_badge;
-        dbReviewsGrid.innerHTML = rows.map((r) => {
-          const stars = '★'.repeat(Math.max(1, Math.min(5, r.rating || 5))) + '☆'.repeat(Math.max(0, 5 - (r.rating || 5)));
-          const displayName = escapeHtml(maskReviewerEmail(r.user_email, r.name));
-          const badgeHtml = r.is_verified
-            ? `<span class="inline-flex items-center rounded-full bg-sage-light text-sage-dark text-[11px] font-semibold px-2.5 py-0.5">${verifiedLabel}</span>`
-            : '';
-          return `
-            <article class="bg-cream rounded-2xl p-6 border border-cream-dark flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-sm tracking-wider text-sage-dark">${stars}</span>
-                  ${badgeHtml}
-                </div>
-                <p class="text-charcoal text-sm sm:text-base leading-relaxed mb-6">“${escapeHtml(r.comment)}”</p>
-              </div>
-              <div class="border-t border-cream-dark pt-4">
-                <p class="font-semibold text-sm text-charcoal">${displayName}</p>
-                <p class="text-xs text-charcoal-light">${escapeHtml(r.country || 'NL')}</p>
-              </div>
-            </article>
-          `;
-        }).join('');
-        dbReviewsGrid.classList.remove('hidden');
+        allDbReviews = Array.isArray(rows) ? rows : [];
+        renderDutchReviews();
       } catch (e) {
         console.warn('Could not load reviews_dutchaether:', e);
       }
