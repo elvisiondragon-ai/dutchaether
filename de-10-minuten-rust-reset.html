@@ -402,8 +402,8 @@
             <div id="reviews-avg-score" class="font-serif text-4xl font-semibold text-charcoal leading-none">4.8</div>
             <div>
               <div class="text-base tracking-wider text-sage-dark" aria-label="4.8 van 5 sterren">★★★★★</div>
-              <p id="reviews-avg-count" class="text-xs sm:text-sm text-charcoal-light mt-0.5">
-                Gebaseerd op 20 geverifieerde reviews
+              <p id="reviews-avg-count" class="text-xs sm:text-sm text-charcoal-light mt-0.5" data-i18n="rev_avg_label">
+                Beoordeling door geverifieerde kopers
               </p>
             </div>
           </div>
@@ -491,12 +491,12 @@
         <!-- Dynamische Database Reviews (reviews_dutchaether, max 20 + Bekijk eerdere reviews) -->
         <div id="db-reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 hidden"></div>
 
-        <div id="reviews-show-more-wrap" class="text-center hidden">
+        <div id="reviews-show-more-wrap" class="mt-6 hidden">
           <button type="button"
                   id="toggle-all-reviews-btn"
-                  class="inline-flex items-center justify-center rounded-full border border-sage text-sage-dark hover:bg-sage hover:text-white text-sm font-semibold px-6 py-2.5 transition-colors"
+                  class="w-full rounded-xl border border-sage text-sage-dark hover:bg-sage hover:text-white text-sm font-semibold py-3.5 px-6 transition-colors"
                   data-i18n="rev_show_more">
-            Bekijk eerdere reviews
+            ▾ Bekijk meer reviews
           </button>
         </div>
       </div>
@@ -896,8 +896,8 @@
         rev_verified_badge: '✓ Geverifieerde koper',
         rev_banner_title: 'Schrijf je review na aankoop zodra je het effect ervaart.',
         rev_banner_desc: 'We beschermen je privacy (je e-mailadres wordt afgeschermd) en garanderen dat jouw echte review blijvend op deze pagina blijft staan. Gebruik hetzelfde e-mailadres om je review later aan te passen.',
-        rev_avg_label: 'Gebaseerd op {n} geverifieerde reviews',
-        rev_show_more: 'Bekijk eerdere reviews',
+        rev_avg_label: 'Beoordeling door geverifieerde kopers',
+        rev_show_more: '▾ Bekijk meer reviews',
         rev_show_less: 'Toon minder reviews',
         wa_float_label: 'Vragen? Chat met Renata',
 
@@ -1020,8 +1020,8 @@
         rev_verified_badge: '✓ Verified Buyer',
         rev_banner_title: 'Write your review after purchase once you feel the effect.',
         rev_banner_desc: 'We protect your privacy (your email is masked) and assure you that your real review will stay published permanently. Use the same email address to edit your review anytime.',
-        rev_avg_label: 'Based on {n} verified reviews',
-        rev_show_more: 'Check previous reviews',
+        rev_avg_label: 'Verified customer rating',
+        rev_show_more: '▾ View More Reviews',
         rev_show_less: 'Show fewer reviews',
         wa_float_label: 'Questions? Chat with Renata',
 
@@ -1383,11 +1383,9 @@
       const sum = allDbReviews.reduce((acc, r) => acc + (Number(r.rating) || 5), 0);
       const avg = (sum / allDbReviews.length).toFixed(1);
       if (avgScoreEl) avgScoreEl.textContent = avg;
-      if (avgCountEl) {
-        avgCountEl.textContent = translations[currentLang].rev_avg_label.replace('{n}', String(allDbReviews.length));
-      }
 
-      const visibleRows = showAllReviews ? allDbReviews : allDbReviews.slice(0, 20);
+      const INITIAL_REVIEWS_COUNT = 6;
+      const visibleRows = showAllReviews ? allDbReviews : allDbReviews.slice(0, INITIAL_REVIEWS_COUNT);
       const verifiedLabel = translations[currentLang].rev_verified_badge;
 
       dbReviewsGrid.innerHTML = visibleRows.map((r) => {
@@ -1418,18 +1416,16 @@
       }).join('');
       dbReviewsGrid.classList.remove('hidden');
 
-      if (allDbReviews.length > 20) {
+      if (!showAllReviews && allDbReviews.length > INITIAL_REVIEWS_COUNT) {
         reviewsShowMoreWrap.classList.remove('hidden');
-        toggleAllReviewsBtn.textContent = showAllReviews
-          ? translations[currentLang].rev_show_less
-          : translations[currentLang].rev_show_more;
+        toggleAllReviewsBtn.textContent = translations[currentLang].rev_show_more;
       } else {
         reviewsShowMoreWrap.classList.add('hidden');
       }
     }
 
     toggleAllReviewsBtn.addEventListener('click', () => {
-      showAllReviews = !showAllReviews;
+      showAllReviews = true;
       renderDutchReviews();
     });
 
