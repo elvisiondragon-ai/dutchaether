@@ -416,12 +416,77 @@
     -->
     <section id="ervaringen" class="py-16 sm:py-20 bg-white border-y border-cream-dark px-5 sm:px-8">
       <div class="max-w-5xl mx-auto">
-        <div class="text-center max-w-xl mx-auto mb-12">
+        <div class="text-center max-w-xl mx-auto mb-10">
           <span class="text-xs font-semibold uppercase tracking-widest text-sage-dark" data-i18n="rev_eyebrow">Ervaringen</span>
           <h2 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal mt-2" data-i18n="rev_h2">
             Hoe anderen de Rust Reset gebruiken
           </h2>
+          <p class="text-xs sm:text-sm text-charcoal-light mt-3 leading-relaxed" data-i18n-html="rev_privacy_note">
+            E-mailadressen worden afgeschermd voor je privacy. Heb je het werkboek gekocht? Dan krijgt je review automatisch het label <strong>Geverifieerde koper</strong>. Gebruik hetzelfde e-mailadres om je review later aan te passen.
+          </p>
         </div>
+
+        <!-- Review Form (Unieke koper per e-mail, kan toevoegen & bewerken) -->
+        <div class="max-w-2xl mx-auto mb-12 bg-cream rounded-2xl p-6 sm:p-8 border border-cream-dark">
+          <h3 class="font-serif text-lg font-medium text-charcoal mb-4" data-i18n="rev_form_title">Deel of wijzig jouw ervaring</h3>
+
+          <div class="space-y-4">
+            <div>
+              <label for="review-email" class="block text-xs font-medium text-charcoal mb-1.5" data-i18n="rev_email_label">Jouw e-mailadres (blijft privé) *</label>
+              <input id="review-email"
+                     type="email"
+                     placeholder="naam@voorbeeld.nl"
+                     class="w-full rounded-xl border border-cream-dark bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal-light/60 focus:border-sage focus:outline-none" />
+            </div>
+
+            <div>
+              <span class="block text-xs font-medium text-charcoal mb-1.5" data-i18n="rev_rating_label">Beoordeling *</span>
+              <div id="review-stars" class="flex items-center gap-1.5" role="radiogroup" aria-label="Rating">
+                <button type="button" data-star="1" class="review-star text-2xl text-cream-dark hover:scale-110 transition-transform" aria-label="1 ster">★</button>
+                <button type="button" data-star="2" class="review-star text-2xl text-cream-dark hover:scale-110 transition-transform" aria-label="2 sterren">★</button>
+                <button type="button" data-star="3" class="review-star text-2xl text-cream-dark hover:scale-110 transition-transform" aria-label="3 sterren">★</button>
+                <button type="button" data-star="4" class="review-star text-2xl text-cream-dark hover:scale-110 transition-transform" aria-label="4 sterren">★</button>
+                <button type="button" data-star="5" class="review-star text-2xl text-cream-dark hover:scale-110 transition-transform" aria-label="5 sterren">★</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="review-comment" class="block text-xs font-medium text-charcoal mb-1.5" data-i18n="rev_comment_label">Jouw eerlijke ervaring *</label>
+              <textarea id="review-comment"
+                        rows="3"
+                        data-i18n-placeholder="rev_comment_ph"
+                        placeholder="Schrijf hier kort wat het werkboek voor jou doet..."
+                        class="w-full rounded-xl border border-cream-dark bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal-light/60 focus:border-sage focus:outline-none"></textarea>
+            </div>
+
+            <!-- Bevestiging bij bestaande review (Edit Flow) -->
+            <div id="review-update-confirm" class="hidden rounded-xl bg-sage-light border border-sage/40 p-4 text-center space-y-3">
+              <p class="text-xs sm:text-sm text-charcoal font-medium" data-i18n="rev_update_prompt">
+                Er staat al een review op dit e-mailadres. Wil je jouw review bijwerken?
+              </p>
+              <div class="flex items-center justify-center gap-3">
+                <button type="button" id="review-confirm-yes" class="rounded-lg bg-sage hover:bg-sage-dark text-white text-xs font-semibold px-4 py-2 transition-colors" data-i18n="rev_update_yes">
+                  Ja, bijwerken
+                </button>
+                <button type="button" id="review-confirm-no" class="rounded-lg border border-cream-dark bg-white text-charcoal text-xs font-medium px-4 py-2 hover:bg-cream transition-colors" data-i18n="rev_update_cancel">
+                  Annuleren
+                </button>
+              </div>
+            </div>
+
+            <p id="review-feedback" class="hidden text-xs rounded-lg px-3.5 py-2.5"></p>
+
+            <button type="button"
+                    id="review-submit-btn"
+                    class="w-full sm:w-auto rounded-xl bg-sage hover:bg-sage-dark disabled:opacity-60 text-white text-sm font-semibold px-6 py-3 transition-colors"
+                    data-i18n="rev_submit_btn">
+              Review plaatsen
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamische Database Reviews (reviews_dutchaether) -->
+        <div id="db-reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 hidden"></div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
@@ -823,6 +888,23 @@
         chk_paid_ok: 'Betaling ontvangen! Je PDF-werkboek is onderweg naar je e-mailadres. Je kunt het ook direct hieronder openen:',
         chk_download_now: 'Open & download je PDF-werkboek direct →',
         chk_trust: 'Veilig betalen via PayPal (ook met iDEAL of kaart) – Directe digitale levering + 100% aankoopbescherming.',
+        rev_privacy_note: 'E-mailadressen worden afgeschermd voor je privacy. Heb je het werkboek gekocht? Dan krijgt je review automatisch het label <strong>Geverifieerde koper</strong>. Gebruik hetzelfde e-mailadres om je review later aan te passen.',
+        rev_form_title: 'Deel of wijzig jouw ervaring',
+        rev_email_label: 'Jouw e-mailadres (blijft privé) *',
+        rev_rating_label: 'Beoordeling *',
+        rev_comment_label: 'Jouw eerlijke ervaring *',
+        rev_comment_ph: 'Schrijf hier kort wat het werkboek voor jou doet...',
+        rev_update_prompt: 'Er staat al een review op dit e-mailadres. Wil je jouw review bijwerken?',
+        rev_update_yes: 'Ja, bijwerken',
+        rev_update_cancel: 'Annuleren',
+        rev_submit_btn: 'Review plaatsen',
+        rev_processing: 'Bezig met opslaan...',
+        rev_err_email: 'Vul een geldig e-mailadres in.',
+        rev_err_rating: 'Kies eerst een aantal sterren (1–5).',
+        rev_err_comment: 'Schrijf een korte toelichting bij je review.',
+        rev_saved_new: 'Bedankt! Je review is toegevoegd.',
+        rev_saved_update: 'Je review is bijgewerkt.',
+        rev_verified_badge: '✓ Geverifieerde koper',
 
         faq_eyebrow: 'Duidelijkheid vooraf',
         faq_h2: 'Veelgestelde vragen',
@@ -923,6 +1005,23 @@
         chk_paid_ok: 'Payment received! Your PDF workbook is on its way to your inbox. You can also open it directly below:',
         chk_download_now: 'Open & download your PDF workbook now →',
         chk_trust: 'Secure payment via PayPal (including iDEAL or card) – Instant digital delivery + 100% buyer protection.',
+        rev_privacy_note: 'Email addresses are masked for your privacy. Purchased the workbook? Your review automatically receives a <strong>Verified Buyer</strong> badge. Use the same email to edit your review anytime.',
+        rev_form_title: 'Share or edit your experience',
+        rev_email_label: 'Your email address (kept private) *',
+        rev_rating_label: 'Rating *',
+        rev_comment_label: 'Your honest review *',
+        rev_comment_ph: 'Briefly share how the workbook helps you...',
+        rev_update_prompt: 'A review already exists for this email. Do you want to update it?',
+        rev_update_yes: 'Yes, update',
+        rev_update_cancel: 'Cancel',
+        rev_submit_btn: 'Submit review',
+        rev_processing: 'Saving...',
+        rev_err_email: 'Please enter a valid email address.',
+        rev_err_rating: 'Please select a star rating (1–5) first.',
+        rev_err_comment: 'Please write a short comment for your review.',
+        rev_saved_new: 'Thank you! Your review has been added.',
+        rev_saved_update: 'Your review has been updated.',
+        rev_verified_badge: '✓ Verified Buyer',
 
         faq_eyebrow: 'Clear answers',
         faq_h2: 'Frequently asked questions',
@@ -1201,6 +1300,223 @@
         console.warn('PayPal capture return check:', e);
       }
     })();
+
+    // -------------------------
+    // 5. REVIEWS_DUTCHAETHER (UNIEKE KOPER + BEWERKEN + VERIFIED BADGE)
+    // -------------------------
+    let selectedReviewRating = 0;
+    let pendingReviewUpdate = null;
+
+    const starButtons = document.querySelectorAll('.review-star');
+    const reviewSubmitBtn = document.getElementById('review-submit-btn');
+    const reviewConfirmBox = document.getElementById('review-update-confirm');
+    const reviewFeedback = document.getElementById('review-feedback');
+    const dbReviewsGrid = document.getElementById('db-reviews-grid');
+
+    function renderStarSelection(rating) {
+      selectedReviewRating = rating;
+      starButtons.forEach((btn) => {
+        const val = parseInt(btn.getAttribute('data-star'), 10);
+        btn.style.color = val <= rating ? '#6B8E78' : '#E5DFD5';
+      });
+    }
+
+    starButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        renderStarSelection(parseInt(btn.getAttribute('data-star'), 10));
+      });
+    });
+
+    function maskReviewerEmail(email, fallbackName) {
+      if (email && email.includes('@')) {
+        const parts = email.split('@');
+        const namePart = parts[0];
+        const showLen = Math.max(3, Math.floor(namePart.length / 2));
+        return `${namePart.slice(0, showLen)}***@${parts[1]}`;
+      }
+      return fallbackName || 'Verified';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showReviewFeedback(msg, isError) {
+      reviewFeedback.textContent = msg;
+      reviewFeedback.className = isError
+        ? 'text-xs rounded-lg px-3.5 py-2.5 text-red-700 bg-red-50 border border-red-200'
+        : 'text-xs rounded-lg px-3.5 py-2.5 text-sage-dark bg-sage-light border border-sage/30';
+      reviewFeedback.classList.remove('hidden');
+    }
+
+    async function fetchDutchReviews() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews_dutchaether?select=*&order=created_at.desc&limit=12`, {
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (!Array.isArray(rows) || rows.length === 0) {
+          dbReviewsGrid.classList.add('hidden');
+          return;
+        }
+
+        const verifiedLabel = translations[currentLang].rev_verified_badge;
+        dbReviewsGrid.innerHTML = rows.map((r) => {
+          const stars = '★'.repeat(Math.max(1, Math.min(5, r.rating || 5))) + '☆'.repeat(Math.max(0, 5 - (r.rating || 5)));
+          const displayName = escapeHtml(maskReviewerEmail(r.user_email, r.name));
+          const badgeHtml = r.is_verified
+            ? `<span class="inline-flex items-center rounded-full bg-sage-light text-sage-dark text-[11px] font-semibold px-2.5 py-0.5">${verifiedLabel}</span>`
+            : '';
+          return `
+            <article class="bg-cream rounded-2xl p-6 border border-cream-dark flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-sm tracking-wider text-sage-dark">${stars}</span>
+                  ${badgeHtml}
+                </div>
+                <p class="text-charcoal text-sm sm:text-base leading-relaxed mb-6">“${escapeHtml(r.comment)}”</p>
+              </div>
+              <div class="border-t border-cream-dark pt-4">
+                <p class="font-semibold text-sm text-charcoal">${displayName}</p>
+                <p class="text-xs text-charcoal-light">${escapeHtml(r.country || 'NL')}</p>
+              </div>
+            </article>
+          `;
+        }).join('');
+        dbReviewsGrid.classList.remove('hidden');
+      } catch (e) {
+        console.warn('Could not load reviews_dutchaether:', e);
+      }
+    }
+
+    async function submitDutchReview(confirmedEmail) {
+      const emailInput = document.getElementById('review-email');
+      const commentInput = document.getElementById('review-comment');
+      const emailToUse = (confirmedEmail || emailInput.value).trim().toLowerCase();
+      const comment = commentInput.value.trim();
+
+      if (!emailToUse || !emailToUse.includes('@')) {
+        showReviewFeedback(translations[currentLang].rev_err_email, true);
+        return;
+      }
+      if (!selectedReviewRating) {
+        showReviewFeedback(translations[currentLang].rev_err_rating, true);
+        return;
+      }
+      if (!comment) {
+        showReviewFeedback(translations[currentLang].rev_err_comment, true);
+        return;
+      }
+
+      reviewSubmitBtn.disabled = true;
+      reviewSubmitBtn.textContent = translations[currentLang].rev_processing;
+      reviewFeedback.classList.add('hidden');
+
+      try {
+        // 1. Check if review already exists for this unique email
+        const existingRes = await fetch(`${SUPABASE_URL}/rest/v1/reviews_dutchaether?user_email=eq.${encodeURIComponent(emailToUse)}&select=*`, {
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+        const existingRows = existingRes.ok ? await existingRes.json() : [];
+        const existingReview = existingRows[0] || null;
+
+        if (existingReview && !confirmedEmail) {
+          pendingReviewUpdate = { email: emailToUse, id: existingReview.id };
+          reviewConfirmBox.classList.remove('hidden');
+          reviewSubmitBtn.disabled = false;
+          reviewSubmitBtn.textContent = translations[currentLang].rev_submit_btn;
+          return;
+        }
+
+        // 2. Check global_product for PAID status to auto-verify real buyers
+        let isVerifiedFlag = Boolean(existingReview && existingReview.is_verified);
+        if (!isVerifiedFlag) {
+          const paidRes = await fetch(`${SUPABASE_URL}/rest/v1/global_product?email=eq.${encodeURIComponent(emailToUse)}&status=eq.PAID&select=status&limit=1`, {
+            headers: {
+              'apikey': SUPABASE_ANON_KEY,
+              'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+            }
+          });
+          const paidRows = paidRes.ok ? await paidRes.json() : [];
+          if (paidRows.length > 0) isVerifiedFlag = true;
+        }
+
+        const payload = {
+          user_email: emailToUse,
+          name: emailToUse.split('@')[0],
+          rating: selectedReviewRating,
+          comment: comment,
+          country: currentLang.toUpperCase(),
+          is_verified: isVerifiedFlag
+        };
+
+        if (existingReview) {
+          const updRes = await fetch(`${SUPABASE_URL}/rest/v1/reviews_dutchaether?id=eq.${existingReview.id}`, {
+            method: 'PATCH',
+            headers: {
+              'apikey': SUPABASE_ANON_KEY,
+              'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+              'Content-Type': 'application/json',
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!updRes.ok) throw new Error('Update failed');
+          showReviewFeedback(translations[currentLang].rev_saved_update, false);
+        } else {
+          const insRes = await fetch(`${SUPABASE_URL}/rest/v1/reviews_dutchaether`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_ANON_KEY,
+              'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+              'Content-Type': 'application/json',
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!insRes.ok) throw new Error('Insert failed');
+          showReviewFeedback(translations[currentLang].rev_saved_new, false);
+        }
+
+        reviewConfirmBox.classList.add('hidden');
+        pendingReviewUpdate = null;
+        await fetchDutchReviews();
+      } catch (err) {
+        showReviewFeedback('Error: ' + err.message, true);
+      } finally {
+        reviewSubmitBtn.disabled = false;
+        reviewSubmitBtn.textContent = translations[currentLang].rev_submit_btn;
+      }
+    }
+
+    reviewSubmitBtn.addEventListener('click', () => submitDutchReview());
+    document.getElementById('review-confirm-yes').addEventListener('click', () => {
+      if (pendingReviewUpdate) submitDutchReview(pendingReviewUpdate.email);
+    });
+    document.getElementById('review-confirm-no').addEventListener('click', () => {
+      pendingReviewUpdate = null;
+      reviewConfirmBox.classList.add('hidden');
+    });
+
+    // Re-render DB review badges when switching NL / EN
+    const origApplyLanguage = applyLanguage;
+    applyLanguage = function (lang) {
+      origApplyLanguage(lang);
+      fetchDutchReviews();
+    };
+
+    fetchDutchReviews();
   </script>
 
 </body>
